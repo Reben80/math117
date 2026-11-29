@@ -13,6 +13,8 @@ DOCS = ROOT / "docs"
 LIB_SOURCE = SLIDES / "1.1-key-terms" / "lib"
 
 # unit, folder, section number, name, blurb
+PRESERVED = ("calculators", "units-4-5-review")
+
 DECKS = [
     ("1", "1.1-key-terms", "1.1", "Key terms", "Statistics, probability, and the six words in every study."),
     ("1", "1.2-data-sampling", "1.2", "Data and sampling", "Words or numbers, and how the sample is chosen."),
@@ -36,6 +38,10 @@ DECKS = [
     ("5", "8.1-known-sigma", "8.1", "A known standard deviation", "The sample mean, plus and minus a margin of error."),
     ("5", "8.2-t-interval", "8.2", "The t interval", "When the population standard deviation is unknown, use s."),
     ("5", "8.3-proportion", "8.3", "A proportion", "Successes divided by n, plus and minus a margin of error."),
+    ("6", "9.1-hypotheses", "9.1", "Null and alternative hypotheses", "H0 and Ha, and the decision to reject or not reject."),
+    ("6", "9.2-errors", "9.2", "Type I and Type II errors", "Two ways a decision can be wrong, and the power of a test."),
+    ("6", "9.3-distribution", "9.3", "The distribution for the test", "Normal or t, for a mean or a proportion."),
+    ("6", "9.4-p-values", "9.4", "p-values and the decision", "Rare events, the p-value, and the reject or do not reject rule."),
     ("S1", "s1-bootstrap", "12", "Bootstrap intervals", "Resample the data. The middle 95% of those proportions is the interval."),
 ]
 
@@ -50,7 +56,7 @@ WEEKS = [
     ("November 17 – 19", "Unit 5 · Confidence Intervals", "OpenStax Introductory Statistics 2e, sections 8.1–8.3", "Homework, test, and discussion due November 19", "5"),
     ("November 20 – 21", "Unit S1 · Bootstrap Confidence Intervals", "Introduction to Modern Statistics, chapter 12", "Homework, test, and discussion due November 21", "S1"),
     ("November 22 – 23", "Exam 2", "Units 4 and 5. Unit S1 is not on this exam. Use the Unit 4 · 7.3 prep deck for p-hat gaps.", "", ""),
-    ("November 24 – 28", "Unit 6 · Hypothesis Testing, introduction", "OpenStax Introductory Statistics 2e, sections 9.1–9.4", "Homework, test, and discussion due November 28", ""),
+    ("November 24 – 28", "Unit 6 · Hypothesis Testing, introduction", "OpenStax Introductory Statistics 2e, sections 9.1–9.4", "Homework, test, and discussion due November 28", "6"),
     ("November 29 – December 1", "Unit 7 · Hypothesis testing for proportions", "OpenStax Introductory Statistics 2e, sections 9.5 and 10.3", "Homework, test, and discussion due December 1", ""),
     ("December 2 – 5", "Unit 8 · Hypothesis testing for means", "OpenStax Introductory Statistics 2e, sections 9.5, 10.1, and 10.4", "Homework, test, and discussion due December 5", ""),
 ]
@@ -212,6 +218,15 @@ def landing():
         )
     # Exam 2 week is not a unit key in DECKS; keep review + 7.3 cards on the homepage.
     exam2_cards = [
+        (
+            '<div class="card">'
+            '<a class="cardlink" href="calculators/">'
+            '<p class="num">Exam tools</p>'
+            '<h2>Available Calculators</h2>'
+            '<p class="blurb">Subedi, Desmos, StatKey, and LibreText calculators — click a name to open it.</p>'
+            '</a>'
+            '</div>'
+        ),
         (
             '<div class="card">'
             '<a class="cardlink" href="units-4-5-review/">'
@@ -445,6 +460,8 @@ def landing():
     <p>These decks follow <a href="https://openstax.org/details/books/introductory-statistics-2e">Introductory Statistics 2e</a>. Unit S1 follows <a href="https://openintrostat.github.io/ims/">Introduction to Modern Statistics</a>.</p>
     <h3>Desmos</h3>
     <p>Notebooks are ready for sections 6.1, 6.2, 7.1, 8.1, 8.2, 8.3, and chapter 12. Section 6.1 has a notebook. The other sections on the <a href="desmos/">Desmos page</a> have a class calculator.</p>
+    <h3>Available Calculators</h3>
+    <p>Exam tools in one place: <a href="calculators/">Available Calculators</a> (Subedi, Desmos, StatKey, and LibreText).</p>
     <h3>StatKey</h3>
     <p><a href="https://lock5stat.com/StatKey/">StatKey</a></p>
   </footer>
@@ -604,7 +621,7 @@ def desmos_page():
   <h1>Desmos</h1>
   <p class="lead">A calculator is the class graph, with the book's numbers ready to use. A notebook is a short lesson. Notebooks are ready for 6.1, 6.2, 7.1, 8.1, 8.2, 8.3, and chapter 12. Section 6.1 has a notebook only.</p>
   {"".join(groups)}
-  <p class="note">Section 6.1 has a notebook. Sections 6.2, 7.1, 8.1, 8.2, 8.3, and chapter 12 each have both a calculator and a notebook. A blank calculator, with none of these lists, is at <a href="https://www.desmos.com/calculator" target="_blank" rel="noopener">desmos.com/calculator</a>.</p>
+  <p class="note">Section 6.1 has a notebook. Sections 6.2, 7.1, 8.1, 8.2, 8.3, and chapter 12 each have both a calculator and a notebook. A blank calculator, with none of these lists, is at <a href="https://www.desmos.com/calculator" target="_blank" rel="noopener">desmos.com/calculator</a>. For Exam&nbsp;2, see the full <a href="../calculators/">Available Calculators</a> list.</p>
 </main>
 </body>
 </html>
@@ -614,6 +631,15 @@ def desmos_page():
 def main():
     if not LIB_SOURCE.is_dir():
         raise SystemExit(f"missing deck library: {LIB_SOURCE}")
+    kept = {}
+    keep_dir = ROOT / ".docs-keep"
+    if keep_dir.exists():
+        shutil.rmtree(keep_dir)
+    keep_dir.mkdir()
+    for name in PRESERVED:
+        if (DOCS / name).is_dir():
+            shutil.copytree(DOCS / name, keep_dir / name)
+            kept[name] = keep_dir / name
     if DOCS.exists():
         shutil.rmtree(DOCS)
     shutil.copytree(LIB_SOURCE, DOCS / "lib", ignore=shutil.ignore_patterns(".DS_Store"))
@@ -637,6 +663,10 @@ def main():
                 shutil.copytree(child, dest, ignore=shutil.ignore_patterns(".DS_Store"))
             else:
                 shutil.copy2(child, dest)
+    for name, saved in kept.items():
+        shutil.copytree(saved, DOCS / name)
+    if keep_dir.exists():
+        shutil.rmtree(keep_dir)
     print(f"site {DOCS}")
     print(f"decks {len(DECKS)}")
 

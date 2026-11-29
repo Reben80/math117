@@ -364,6 +364,43 @@ window.M117 = (function () {
       g.close();
       return { left: 0.50, right: 0.64, bottom: -2, top: 22 };
     },
+    "9.3": function (g) {
+      g.text("MATH 117 · 9.3 The distribution for the test. The curve is centered at the null value. Mean: SE = σ/√n. Proportion: SE = √[pq/n], with np and nq both over 5. σ unknown: Student's t with n − 1 degrees of freedom.");
+      g.open("Mean, σ known · σ = 0.5, n = 10");
+      g.ex("0.5/\\sqrt{10}");
+      g.text("SE ≈ 0.1581. Section 9.4 baker example.");
+      g.close();
+      g.open("Mean, σ known · σ = 5, n = 108", true);
+      g.ex("5/\\sqrt{108}", { hidden: true });
+      g.text("SE ≈ 0.4811. Practice 25: use the normal distribution.");
+      g.close();
+      g.open("Proportion · p = 0.42, n = 100", true);
+      g.ex("\\sqrt{0.42\\cdot 0.58/100}", { hidden: true });
+      g.text("SE ≈ 0.0494. np = 42 and nq = 58, both over 5. Practice 26: normal, centered at 0.42.");
+      g.close();
+      g.open("Mean, σ unknown · n = 20", true);
+      g.ex("20-1", { hidden: true });
+      g.text("df = 19. Practice 24: Student's t.");
+      g.close();
+      return { left: 0, right: 25, bottom: -2, top: 22 };
+    },
+    "9.4": function (g) {
+      g.text("MATH 117 · 9.4 The p-value. Assume the null is true. The p-value is the area as extreme or more extreme than the sample. Reject H0 when α > p-value.");
+      g.open("Example 9.9 · baker, right tail");
+      g.ex("1-\\operatorname{normaldist}\\left(15,0.5/\\sqrt{10}\\right).\\operatorname{cdf}\\left(17\\right)");
+      g.text("About 0. 17 cm is about 12.6 standard errors above 15.");
+      g.close();
+      g.open("Try It 9.9 · right tail", true);
+      g.ex("1-\\operatorname{normaldist}\\left(12,1/\\sqrt{36}\\right).\\operatorname{cdf}\\left(12.5\\right)", { hidden: true });
+      g.text("0.00135. The book gives 0.0013.");
+      g.close();
+      g.open("Decision · compare with α", true);
+      g.ex("\\alpha=0.05", { hidden: true });
+      g.ex("p=0.03", { hidden: true });
+      g.text("α > p, so reject H0. If α ≤ p, do not reject.");
+      g.close();
+      return { left: 10, right: 20, bottom: -2, top: 22 };
+    },
   };
 
   return {
