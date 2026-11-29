@@ -149,7 +149,7 @@ def slides_91():
         ), 616, 150, 600, 360),
         b.text_block(
             '<p style="margin:0;color:#1c242c;font-size:22px;line-height:1.35;">'
-            'The decision has two wordings: <b>reject ' + H0 + '</b>, or <b>do not reject ' + H0 + '</b>.</p>',
+            'The decision is <b>reject ' + H0 + '</b>, or <b>fail to reject ' + H0 + '</b> (also said: do not reject ' + H0 + ').</p>',
             64, 540, 1150,
         ),
     ], "Say the words before the symbols. H-naught is the null hypothesis. H-a is the alternative. The null always has an equal sign in it: equal, at most, or at least. The alternative never does: not equal, greater than, or less than. "
@@ -219,6 +219,54 @@ def slides_91():
        "Example 9.3: do students take less than five years. Less than is the alternative, mu less than 5. The null is mu at least 5. "
        "The likely mistake is picking the wrong direction for the null. It is the opposite of the alternative, with the equal sign."))
     out.append(b.section([
+        b.backdrop(),
+        head("Which form to write", "Two ways to write " + H0, 40),
+        card("THE FORM THE TEST USES · =", (
+            line("Example 9.1, more than 30% voted:", 18, "#5d6670", top=10)
+            + line(H0 + ': ' + s.m(r"p = 0.30") + " &nbsp;&nbsp; " + HA + ': ' + s.m(r"p > 0.30"), 24, top=6)
+            + line("Example 9.3, less than five years:", 18, "#5d6670", top=18)
+            + line(H0 + ': ' + s.m(r"\mu = 5") + " &nbsp;&nbsp; " + HA + ': ' + s.m(r"\mu < 5"), 24, top=6)
+            + line("The test runs from the null value, 0.30 or 5. Write " + H0 + " with the = sign.", 19, "#2a6f7a", top=18, weight=650)
+        ), 64, 140, 560, 370),
+        card("THE BOOK FORM · ≤ OR ≥", (
+            line("Example 9.1, more than 30% voted:", 18, "#5d6670", top=10)
+            + line(H0 + ': ' + s.m(r"p \le 0.30") + " &nbsp;&nbsp; " + HA + ': ' + s.m(r"p > 0.30"), 24, top=6)
+            + line("Example 9.3, less than five years:", 18, "#5d6670", top=18)
+            + line(H0 + ': ' + s.m(r"\mu \ge 5") + " &nbsp;&nbsp; " + HA + ': ' + s.m(r"\mu < 5"), 24, top=6)
+            + line("Equivalent. Same " + HA + ", same number, same decision.", 19, "#2a6f7a", top=18, weight=650)
+        ), 656, 140, 560, 370),
+        b.text_block(
+            line("Either form is correct. In the book form, &gt; goes with ≤ and &lt; goes with ≥.", 22, top=0),
+            64, 545, 1150,
+        ),
+    ], "Two ways to write the null, and both are right. The form the test actually uses is the equal sign, because the curve is centered at the null value, 0.30 in Example 9.1 and 5 in Example 9.3. "
+       "The book writes the null with at most or at least, so that the two hypotheses cover every possibility. That is the equivalent book form. "
+       "Left card: equal sign. Right card: at most for a greater-than alternative, at least for a less-than alternative. The alternative is the same in both, the number is the same, and so is the decision. "
+       "The likely mistake is changing the alternative, or the number, when switching forms. Only the sign in the null changes."))
+    out.append(b.section([
+        b.backdrop(),
+        head("The alternative names the tail", "Left-tailed, right-tailed, two-tailed", 38),
+        *b.three_cards([
+            (HA + " has &lt;", "Left-tailed", "The sample is rare if it falls far below the null value."),
+            (HA + " has &gt;", "Right-tailed", "The sample is rare if it falls far above the null value."),
+            (HA + " has ≠", "Two-tailed", "The sample is rare if it falls far from the null value on either side."),
+        ], 140, 230),
+        b.text_block(b.card_shell(
+            f'<p style="margin:0;{LABEL}">EXAMPLE · NAME THE TEST</p>'
+            + line(H0 + ': ' + s.m(r"\mu = 80") + " &nbsp;&nbsp; " + HA + ': ' + s.m(r"\mu < 80"), 26, top=10)
+            + answer("Ha has &lt;, so the test is left-tailed.", 24, top=10, fragment=0),
+            170,
+        ), 72, 400, 1136),
+        b.text_block(
+            line("Read the tail from " + HA + " only. " + H0 + " has the same sign no matter the tail.", 20, "#5d6670", top=0),
+            72, 590, 1136,
+        ),
+    ], "The alternative hypothesis names the tail of the test. Less than is left-tailed. Greater than is right-tailed. Not equal is two-tailed. "
+       "Example: the null is mu equals 80 and the alternative is mu less than 80. The alternative has a less-than sign, so the test is left-tailed. Click to show the answer. "
+       "Read the tail only from the alternative. The null is written with an equal sign, or at most or at least, whichever tail it is. "
+       "Section 9.4 shades the tail for the p-value, and the full tests in the next units use all three. "
+       "The likely mistake is reading the tail from the null."))
+    out.append(b.section([
         b.activity_head("Your turn · Try It 9.2 and Try It 9.3 · 3 minutes", "Fill in the symbols"),
         card("TRY IT 9.2 · EIGHTH GRADERS", (
             line("Test whether the mean height of eighth graders is 66 inches.", 20, "#5d6670", top=10)
@@ -230,7 +278,7 @@ def slides_91():
             line("Test if it takes fewer than 45 minutes to teach a lesson plan.", 20, "#5d6670", top=10)
             + line("a. " + H0 + ': μ __ 45', 26, top=14)
             + line("b. " + HA + ': μ __ 45', 26, top=6)
-            + answer(H0 + ': μ ≥ 45 &nbsp;&nbsp;' + HA + ': μ &lt; 45', 24, top=16, fragment=1)
+            + answer(H0 + ': μ ≥ 45 (or μ = 45) &nbsp;&nbsp;' + HA + ': μ &lt; 45', 22, top=16, fragment=1)
         ), 656, 160, 560, 330),
     ], "Two Try Its. Three minutes. Let them fill in the symbols before you click. First click shows Try It 9.2: the claim is that the mean is 66, so the null is mu equals 66 and the alternative is not equal. "
        "Second click shows Try It 9.3: fewer than 45 minutes is the alternative, mu less than 45, and the null is mu at least 45. "
@@ -241,26 +289,67 @@ def slides_91():
             line("About 40% pass the state driver's test on the first try. Test if <b>more than</b> 40% pass.", 20, "#5d6670", top=10)
             + line("a. " + H0 + ': p __ 0.40', 26, top=14)
             + line("b. " + HA + ': p __ 0.40', 26, top=6)
-            + answer(H0 + ': p ≤ 0.40 &nbsp;&nbsp;' + HA + ': p &gt; 0.40', 24, top=16, fragment=0)
+            + answer(H0 + ': p ≤ 0.40 (or p = 0.40) &nbsp;&nbsp;' + HA + ': p &gt; 0.40', 22, top=16, fragment=0)
         ), 64, 160, 560, 330),
         card("TRY IT 9.1 · CHOLESTEROL", (
             line("Test whether a new medicine reduces cholesterol by 25%. μ is the mean percent reduction.", 20, "#5d6670", top=10)
             + line("State " + H0 + " and " + HA + ".", 26, top=14)
-            + answer(H0 + ': μ ≤ 25 &nbsp;&nbsp;' + HA + ': μ &gt; 25', 24, top=26, fragment=1)
+            + answer(H0 + ': μ ≤ 25 (or μ = 25) &nbsp;&nbsp;' + HA + ': μ &gt; 25', 22, top=26, fragment=1)
         ), 656, 160, 560, 330),
     ], "Try It 9.4: more than 40 percent pass, so the alternative is p greater than 0.40 and the null is p at most 0.40. "
        "Try It 9.1: the researcher wants to show the medicine reduces cholesterol by more than 25 percent, so the alternative is mu greater than 25, with mu the mean percent reduction. The null is mu at most 25. "
        "The book words this one loosely. If someone argues for not equal, say that the claim is a reduction of more than 25 percent, so the alternative has a direction. "
        "The likely mistake is writing the percent as 40 instead of 0.40 for a proportion."))
     out.append(b.section([
+        b.activity_head("Your turn · 3 minutes", "When the claim is the null",
+                        "A claim is made that employees at Joe's Pretty-Good Burgers work about 17 hours a week on average."),
+        card("WRITE THE HYPOTHESES", (
+            line("a. Name the parameter.", 22, top=10)
+            + line("b. Write " + H0 + " and " + HA + ".", 22, top=8)
+            + line("c. Name the tail.", 22, top=8)
+            + answer("μ, the mean hours worked per week by all employees.", 20, top=16, fragment=0)
+            + answer(H0 + ': μ = 17 &nbsp;&nbsp; ' + HA + ': μ ≠ 17', 24, top=8, fragment=1)
+            + answer("Two-tailed.", 22, top=8, fragment=1)
+        ), 64, 190, 700, 360),
+        card("SAME CLAIM, A NEW STORY", (
+            line("Suppose the workers say they work <b>more than</b> 17 hours a week.", 20, "#5d6670", top=10)
+            + answer(H0 + ': μ = 17 (or μ ≤ 17) &nbsp;&nbsp; ' + HA + ': μ &gt; 17', 22, top=16, fragment=2)
+            + answer("Right-tailed.", 22, top=8, fragment=2)
+            + line("\"About 17\" and \"is 17\" say nothing about direction, so the claim is the null and " + HA + " is ≠.", 18, "#5d6670", top=18)
+        ), 796, 190, 420, 360),
+    ], "A claim of about 17 hours on average. Ask for the parameter first: the mean hours per week of all employees, mu. First click shows it. "
+       "Second click: the claim is that the mean is 17, with no direction. A claim that holds an equal sign is the null, so the null is mu equals 17 and the alternative is mu not equal to 17. That is a two-tailed test. "
+       "Third click: if the story says the workers work more than 17, the alternative is mu greater than 17, and the test is right-tailed. The null can be written as mu equals 17 or mu at most 17. "
+       "The likely mistake is putting the claim in the alternative, or choosing greater than or less than when the words give no direction."))
+    out.append(b.section([
         b.backdrop(),
-        head("What a decision can say", "Reject, or do not reject", 40),
+        head("A mercury problem", "Random variable, sample mean, parameter", 36),
+        *b.three_cards([
+            ("Random variable", "One lake · X", "the mercury level in fish of a randomly selected Florida lake"),
+            ("Sample mean", "55 lakes · x&#772;", "the mean mercury level in fish of 55 randomly selected Florida lakes. Never in a hypothesis."),
+            ("Parameter", "All lakes · μ", "the mean mercury level in fish of all Florida lakes. This goes in " + H0 + " and " + HA + "."),
+        ], 130, 280),
+        b.text_block(b.card_shell(
+            f'<p style="margin:0;{LABEL}">THE FDA ALLOWS AT MOST 1 mg/kg. IS THE MEAN HIGHER?</p>'
+            + line(H0 + ': ' + s.m(r"\mu = 1") + " (book form " + s.m(r"\mu \le 1") + ") &nbsp;&nbsp; " + HA + ': ' + s.m(r"\mu > 1"), 26, top=12)
+            + line("Right-tailed. The words \"of all\" mark the parameter. \"55 randomly selected\" marks the statistic.", 19, "#5d6670", top=10),
+            150,
+        ), 72, 440, 1136),
+    ], "Here is the mercury problem from the practice set. The FDA allows at most 1 milligram per kilogram of mercury in fish. Bass were collected from 55 Florida lakes. Do the data show the mean mercury level of all Florida lakes is higher than the allowable amount? "
+       "Three things to tell apart. The random variable X is the mercury level in fish of one randomly selected lake. The sample mean x-bar is the mean of the 55 lakes in the sample. The parameter mu is the mean of all Florida lakes. "
+       "The hypotheses are about the parameter. The null is mu equals 1, or in the book form mu at most 1. The alternative is mu greater than 1, so the test is right-tailed. "
+       "The words give it away: of all lakes is the population, 55 randomly selected lakes is the sample. "
+       "The likely mistake is writing x-bar in the hypotheses, or describing the parameter as the mean of the 55 lakes."))
+    out.append(b.section([
+        b.backdrop(),
+        head("What a decision can say", "Reject, or fail to reject", 40),
         card("IF THE SAMPLE FAVORS " + HA, (
             line("<b>Reject " + H0 + ".</b>", 28, top=14)
             + line("There is enough evidence for the alternative.", 22, "#5d6670", top=10)
         ), 64, 150, 560, 230),
         card("IF THE SAMPLE IS NOT ENOUGH", (
-            line("<b>Do not reject " + H0 + ".</b>", 28, top=14)
+            line("<b>Fail to reject " + H0 + ".</b>", 28, top=14)
+            + line("Also said: do not reject " + H0 + ".", 20, "#2a6f7a", top=8)
             + line("There is not enough evidence for the alternative.", 22, "#5d6670", top=10)
         ), 656, 150, 560, 230),
         b.text_block(
@@ -271,7 +360,7 @@ def slides_91():
             line("Section 9.4 shows what \"enough evidence\" means. First, the two ways a decision can be wrong.", 20, "#5d6670", top=0),
             64, 520, 1150,
         ),
-    ], "There are two decisions. Reject the null if the sample favors the alternative. Do not reject, also written decline to reject, if the sample is not enough. "
+    ], "There are two decisions. Reject the null if the sample favors the alternative. Fail to reject, also said do not reject, if the sample is not enough. Use fail to reject and do not reject as the same decision. "
        "Notice the second one does not say the null is true. We just did not find enough evidence against it. "
        "Chapter review point 4: never state that a claim is proven true or false, because hypothesis testing is built on probability. "
        "Next is section 9.2, the errors, and then 9.4, where the evidence gets a number. "
@@ -284,17 +373,17 @@ def slides_91():
          [("A", "A &gt; or &lt;"), ("B", "An equal sign"), ("C", "The sample mean")], "B",
          "=, ≤, or ≥."),
         ("The sample is weak. The decision is",
-         [("A", "Accept " + H0), ("B", "Reject " + H0), ("C", "Do not reject " + H0)], "C",
+         [("A", "Accept " + H0), ("B", "Reject " + H0), ("C", "Fail to reject " + H0)], "C",
          "Not enough evidence."),
     ], "Answers: 1A, 2B, 3C. Practice item 2 is the first one. The alternative is greater than, and hypotheses use mu, not x-bar. The null always has an equal sign. "
-       "A weak sample means do not reject, never accept. Homework is OpenStax 9.1, items 62 through 65."))
+       "A weak sample means fail to reject (do not reject), never accept. Homework is OpenStax 9.1, items 62 through 65."))
     out.append(closing(
         "Before you leave",
         "Two statements that contradict",
         [
             "The null has an equal sign. The alternative never does.",
             "Hypotheses are about μ or p, the population parameter.",
-            "The decision is reject " + H0 + ", or do not reject " + H0 + ".",
+            "The decision is reject " + H0 + ", or fail to reject " + H0 + " (do not reject).",
         ],
         ("9.2 Type I and Type II errors", "The two ways a decision can be wrong."),
         "Homework: OpenStax 9.1, items 62 through 65.",
@@ -322,7 +411,7 @@ def outcome_table(left, top, width, height):
         '<div></div>'
         f'<p {head_style}>' + H0 + ' IS TRUE</p>'
         f'<p {head_style}>' + H0 + ' IS FALSE</p>'
-        f'<p style="margin:0;{LABEL}align-self:center;">DO NOT REJECT ' + H0 + '</p>'
+        f'<p style="margin:0;{LABEL}align-self:center;">FAIL TO REJECT ' + H0 + '</p>'
         + c("Correct", "Kept a true null.", "#ffffff")
         + c("Type II error", "Missed a false null. Probability β.", "#fdf0e6")
         + f'<p style="margin:0;{LABEL}align-self:center;">REJECT ' + H0 + '</p>'
@@ -366,8 +455,8 @@ def slides_92():
             64, 560, 1150,
         ),
     ], "Walk the table. Columns are the truth, which we never see. Rows are our decision. "
-       "Do not reject a true null: correct. Reject a false null: correct, and the probability of that is called the power. "
-       "Reject a true null: Type I. Do not reject a false null: Type II. "
+       "Fail to reject a true null: correct. Reject a false null: correct, and the probability of that is called the power. "
+       "Reject a true null: Type I. Fail to reject, or do not reject, a false null: Type II. "
        "Read it in words: Type I is rejecting when we should not have. Type II is failing to reject when we should have. "
        "The likely mistake is memorizing the numbers instead of the words. Always say what the decision was and what the truth was."))
     out.append(b.section([
@@ -375,7 +464,7 @@ def slides_92():
         head("The probabilities", "Alpha, beta, and power", 40),
         *b.three_cards([
             ("α", "P(Type I error)", "The probability of rejecting " + H0 + " when " + H0 + " is true."),
-            ("β", "P(Type II error)", "The probability of not rejecting " + H0 + " when " + H0 + " is false."),
+            ("β", "P(Type II error)", "The probability of failing to reject " + H0 + " when " + H0 + " is false."),
             ("Power", "1 − β", "The chance of correctly rejecting a false null. We want it close to 1."),
         ], 150, 250),
         b.text_block(
@@ -391,6 +480,24 @@ def slides_92():
        "Both alpha and beta should be small. You cannot make both zero. "
        "The book also says that increasing the sample size can increase the power. Say that once. "
        "The likely mistake is thinking alpha and beta add to 1. They do not. Power and beta add to 1."))
+    out.append(b.section([
+        b.backdrop(),
+        head("Controlling the errors", "Lower α to lower the Type I risk", 40),
+        *b.three_cards([
+            ("Lower alpha", "Fewer Type I errors", "α is the probability of a Type I error. Choose α = 0.01 instead of 0.05 to cut that risk."),
+            ("The cost", "More Type II errors", "With the same sample, a smaller α makes β larger and the power smaller."),
+            ("Larger sample", "More power", "A bigger sample lowers β and raises the power. It does not change the α you choose."),
+        ], 140, 250),
+        b.text_block(b.card_shell(
+            f'<p style="margin:0;{LABEL}">THE NULL WAS REJECTED. HOW CAN THE RISK OF THE ERROR BE REDUCED?</p>'
+            + line("Rejecting can only be a Type I error.", 22, top=10)
+            + answer("Choose a 0.01 significance level, not 0.05. A larger sample would not lower the Type I risk.", 22, top=8, fragment=0),
+            170,
+        ), 72, 420, 1136),
+    ], "How to reduce each error. Alpha is the probability of a Type I error, and we choose it. A smaller alpha, 0.01 instead of 0.05, lowers the risk of a Type I error. "
+       "The price is that, with the same sample, beta goes up and the power goes down. A larger sample lowers beta and raises the power, which is the point made on the previous slide. It does not change the alpha we pick. "
+       "Practice question: the null was rejected, so a Type I error is possible. To reduce that risk, choose 0.01 instead of 0.05. Increasing the sample size is the tempting wrong answer. Click to show it. "
+       "The likely mistake is saying a bigger sample lowers the Type I risk."))
     out.append(error_example(
         "Example 9.5 · rock climbing equipment", "Navah checks her equipment",
         "Navah's rock climbing equipment is safe.",
@@ -420,10 +527,51 @@ def slides_92():
         "A patient believes the drug has at least a 75% cure rate when the rate is less than 75%.",
         "The Type II error is the more serious one. The patient and doctor may choose a drug that does not work well enough.",
         "Example 9.8. The null is that the cure rate is at least 75 percent. Type I: reject it, the patient thinks the rate is below 75 when it is at least 75. "
-        "Type II: do not reject it, the patient thinks the drug works at least 75 percent of the time when it works less. "
+        "Type II: fail to reject it, the patient thinks the drug works at least 75 percent of the time when it works less. "
         "The book says Type II is more serious, because patients and doctors choose a treatment on that belief. "
         "The likely mistake is flipping the two sentences because of the word at least.",
     ))
+    out.append(error_example(
+        "Practice · food inspection", "Is the food safe?",
+        "The food is safe.",
+        "The sample suggests the food is not safe when it actually is safe.",
+        "The sample suggests the food is safe when it actually is not safe.",
+        "The Type II error is the dangerous one here. Unsafe food is judged safe.",
+        "Food inspectors test samples to see if a product is safe. The null is that the food is safe. "
+        "Type I rejects the null: the sample suggests the food is not safe, when it is safe. Type II keeps the null: the sample suggests the food is safe, when it is not. "
+        "Read the question: the sample suggests the food is safe, but it actually is not. That keeps a false null, so it is a Type II error. "
+        "The likely mistake is naming it Type I because the news is bad. Start from the null and the decision.",
+    ))
+    out.append(error_example(
+        "Practice · the mercury problem again", "The errors in context",
+        "The mean mercury level for all Florida lakes is 1 mg/kg.",
+        "Reject that the mean is 1 mg/kg when the mean really is 1 mg/kg.",
+        "Fail to reject that the mean is 1 mg/kg when the mean really is higher than that.",
+        "Type II is a miss: the mean is higher, and the test did not show it.",
+        "The mercury problem from section 9.1. The null is that the mean mercury level for all Florida lakes is 1. The alternative is that it is higher. "
+        "Type I: reject that the mean is 1 when the mean really is 1. Type II: fail to reject that the mean is 1 when the mean really is higher than that, because higher is what the alternative says. "
+        "Write each error as a decision plus the truth. The truth for Type II is the alternative, not just any other value. "
+        "The likely mistake is picking lower or different for the truth in Type II. The alternative here is higher.",
+    ))
+    out.append(b.section([
+        b.backdrop(),
+        head("Read the conclusion", "Which error could the decision have made?", 38),
+        card("A CONCLUSION OF NO DIFFERENCE", (
+            line("A researcher compares the mean salaries of male and female electricians and decides, from the evidence, that there is <b>no difference</b>.", 20, "#5d6670", top=10)
+            + line("The researcher could have made a ___ error.", 22, top=14)
+            + answer("Type II. No difference means fail to reject " + H0 + ". If there really is a difference, that is a miss.", 22, top=14, fragment=0)
+        ), 64, 140, 560, 380),
+        card("THE RULE", (
+            line("<b>Reject " + H0 + "</b> (found a difference or an effect)", 22, top=10)
+            + line("Only a Type I error is possible.", 20, "#5d6670", top=6)
+            + line("<b>Fail to reject " + H0 + "</b> (found no difference)", 22, top=18)
+            + line("Only a Type II error is possible.", 20, "#5d6670", top=6)
+            + line("The decision tells you which error could have happened. The truth tells you whether it did.", 19, "#2a6f7a", top=22, weight=650)
+        ), 656, 140, 560, 380),
+    ], "Read the conclusion first. A researcher compares mean salaries of male and female electricians and concludes there is no difference. The null is that there is no difference, so this conclusion is fail to reject. "
+       "If we fail to reject, the only mistake available is a Type II error, missing a real difference. Click to show the answer. "
+       "The rule on the right: reject can only be a Type I error. Fail to reject can only be a Type II error. We never see the truth, so we only say which error could have happened. "
+       "The likely mistake is calling a conclusion of no difference a Type I error."))
     out.append(b.section([
         b.activity_head("Your turn · Try It 9.5 and Try It 9.6 · 3 minutes", "Name the error, then the serious one"),
         card("TRY IT 9.5 · BLOOD CULTURES", (
@@ -463,14 +611,14 @@ def slides_92():
             72, 610, 1136,
         ),
     ], "Try It 9.8. Three minutes. The null is that the percentage of adults with jobs is at least 88. "
-       "Type I rejects a true null: that is C, reject when the percentage is actually at least 88. Type II keeps a false null: that is A, do not reject when the percentage is actually less than 88. "
+       "Type I rejects a true null: that is C, reject when the percentage is actually at least 88. Type II keeps a false null: that is A, fail to reject when the percentage is actually less than 88. "
        "B keeps a true null, correct. D rejects a false null, correct. "
        "The likely mistake is picking D for Type I because it has the words reject. Check what the truth was."))
     out.append(b.quick("Type I, Type II, power", [
         ("Reject " + H0 + " when " + H0 + " is true. This is",
          [("A", "Type I error"), ("B", "Type II error"), ("C", "The power")], "A",
          "A false alarm. Probability α."),
-        ("Do not reject " + H0 + " when " + H0 + " is false. This is",
+        ("Fail to reject " + H0 + " when " + H0 + " is false. This is",
          [("A", "Type I error"), ("B", "Type II error"), ("C", "A correct decision")], "B",
          "A miss. Probability β."),
         ("The power is 0.981. The chance of a Type II error is",
@@ -483,7 +631,7 @@ def slides_92():
         "Two errors, three probabilities",
         [
             "Type I: reject a true null. Its probability is α.",
-            "Type II: do not reject a false null. Its probability is β.",
+            "Type II: fail to reject a false null. Its probability is β.",
             "The power is 1 − β. We want it high.",
         ],
         ("9.3 The distribution used", "Normal or t, for a mean or a proportion."),
@@ -692,7 +840,7 @@ def slides_94():
         ), 64, 150, 700, 300),
         card("HOW TO READ IT", (
             line("<b>Small</b> p-value: the sample is unlikely under " + H0 + ". Strong evidence against " + H0 + ".", 21, top=12)
-            + line("<b>Large</b> p-value: the sample is not unusual. Do not reject " + H0 + ".", 21, top=14)
+            + line("<b>Large</b> p-value: the sample is not unusual. Fail to reject " + H0 + ".", 21, top=14)
             + line("Draw a graph that shows the p-value.", 20, "#2a6f7a", top=18, weight=650)
         ), 796, 150, 420, 300),
         b.text_block(
@@ -700,9 +848,29 @@ def slides_94():
             64, 490, 1150,
         ),
     ], "Read the book's sentence once. The p-value is the probability, if the null is true, of getting a sample as extreme or more extreme than the one we got. "
-       "Small p-value: the sample is very unlikely if the null is true, so the evidence against the null is strong. Large p-value: the sample is not unusual, so we do not reject. "
+       "Small p-value: the sample is very unlikely if the null is true, so the evidence against the null is strong. Large p-value: the sample is not unusual, so we fail to reject. "
        "The book says to draw a graph that shows the p-value, because the test is easier to see. The shaded area depends on what the alternative says. Students will practice the three shapes in the next units. "
        "The likely mistake is the probability that the null is true. The p-value assumes the null is true."))
+    out.append(b.section([
+        b.backdrop(),
+        head("A common misreading", "What a p-value does not say", 40),
+        card("TRUE OR FALSE?", (
+            line("A left-tailed test for a mean has " + H0 + ': μ = 22 and a p-value of 0.04.', 20, "#5d6670", top=10)
+            + line("\"There is a 4% chance that the population mean is equal to 22.\"", 24, top=16, weight=650)
+            + answer("False.", 30, top=18, fragment=0)
+        ), 64, 140, 560, 340),
+        card("WHAT 0.04 DOES SAY", (
+            line("If " + H0 + " is true, there is a 4% chance of a sample this extreme or more extreme.", 22, top=12)
+            + answer("It is a probability about the sample, given " + H0 + ". It is not the chance that " + H0 + " is true.", 21, top=16, fragment=1)
+        ), 656, 140, 560, 340),
+        b.text_block(
+            line("The mean is either 22 or it is not. The p-value does not put a probability on that.", 22, "#5d6670", top=0),
+            64, 520, 1150,
+        ),
+    ], "A common misreading, written as a true or false question. A left-tailed test for a mean has the null mu equals 22 and a p-value of 0.04. The statement: there is a 4 percent chance that the population mean is equal to 22. That is false. Click to show it. "
+       "The p-value assumes the null is true and asks how likely a sample this extreme is. 0.04 means: if the mean is 22, a sample this extreme or more happens about 4 percent of the time. "
+       "It does not tell us the probability that the mean is 22. The mean is a fixed number, either 22 or not. "
+       "The likely mistake is reading the p-value as the probability that the null is true, the same one flagged on the opening slide."))
     out.append(b.section([
         b.backdrop(),
         head("Example 9.9 · the baker", "Is the mean bread height more than 15 cm?", 34),
@@ -752,7 +920,8 @@ def slides_94():
             + line("The results are significant. There is sufficient evidence for " + HA + ".", 21, "#5d6670", top=12)
         ), 64, 150, 560, 230),
         card("α ≤ p-VALUE", (
-            line("<b>Do not reject " + H0 + ".</b>", 30, top=12)
+            line("<b>Fail to reject " + H0 + ".</b>", 30, top=12)
+            + line("Also said: do not reject " + H0 + ".", 18, "#2a6f7a", top=6)
             + line("The results are not significant. There is not sufficient evidence for " + HA + ".", 21, "#5d6670", top=12)
         ), 656, 150, 560, 230),
         b.text_block(
@@ -760,31 +929,36 @@ def slides_94():
             64, 420, 1150,
         ),
         b.text_block(
-            line("α is the preset level of significance. If none is given, use α = 0.05. \"Do not reject\" does not mean " + H0 + " is true.", 20, "#5d6670", top=0),
+            line("α is the preset level of significance. If none is given, use α = 0.05. \"Fail to reject\" does not mean " + H0 + " is true.", 20, "#5d6670", top=0),
             64, 500, 1150,
         ),
     ], "The rule. Alpha is the level of significance, set before the test. It is the probability of a Type I error, which links back to section 9.2. "
-       "If alpha is greater than the p-value, reject the null: the results are significant. If alpha is less than or equal to the p-value, do not reject. "
+       "If alpha is greater than the p-value, reject the null: the results are significant. If alpha is less than or equal to the p-value, fail to reject, also said do not reject. "
        "Memory device from Example 9.10: if the p-value is low, the null must go; if the p-value is high, the null must fly. "
        "If no alpha is given, use 0.05. "
-       "Do not reject is not the same as the null is true. The sample just failed to give enough evidence. "
+       "Fail to reject is not the same as the null is true. The sample just failed to give enough evidence. "
        "The likely mistake is comparing the wrong way around. A small p-value is the one that rejects."))
     out.append(b.section([
         b.backdrop(),
         head("Practice 36 and 38", "Compare each p-value with α", 40),
         *b.three_cards([
-            ("α = 0.05 · p = 0.07", "Do not reject", "0.07 is greater than 0.05, so α ≤ p-value."),
+            ("α = 0.05 · p = 0.07", "Fail to reject", "0.07 is greater than 0.05, so α ≤ p-value."),
             ("α = 0.01 · p = 0.006", "Reject", "0.01 is greater than 0.006, so α &gt; p-value."),
-            ("α = 0.01 · p = 0.0264", "Do not reject", "0.0264 is greater than 0.01. Not significant at the 1% level."),
+            ("α = 0.01 · p = 0.0264", "Fail to reject", "0.0264 is greater than 0.01. Not significant at the 1% level."),
         ], 150, 270),
         b.text_block(
             line("Smaller p-value, stronger evidence. A p-value of 0.001 is stronger than 0.04, even though both reject at 0.05.", 22, top=0),
             64, 460, 1150,
         ),
-    ], "Three comparisons. The first two are made up to show the rule (practice item 38 asks what to do when alpha is greater than the p-value). Alpha 0.05 and p-value 0.07: alpha is smaller, so do not reject. "
+        b.text_block(
+            line("Close call: p = 0.01117 and α = 0.01. Since 0.01117 is greater than 0.01, <b>fail to reject " + H0 + "</b>.", 22, "#2a6f7a", top=0, weight=650),
+            64, 540, 1150,
+        ),
+    ], "Three comparisons. The first two are made up to show the rule (practice item 38 asks what to do when alpha is greater than the p-value). Alpha 0.05 and p-value 0.07: alpha is smaller, so fail to reject. "
        "Alpha 0.01 and p-value 0.006: alpha is greater, so reject. "
        "The third is practice item 36: the mean age of graduate students is at most 31, the p-value is 0.0264, and the level is 1 percent. 0.0264 is greater than 0.01, so the data are not significant at the 1 percent level. "
        "The book adds: a smaller p-value gives more confidence in rejecting, even if the decision at 0.05 is the same. "
+       "Close call: a p-value of 0.01117 at the 1 percent level. 0.01117 is just above 0.01, so alpha is smaller than the p-value and we fail to reject. Compare the digits, not the first look. "
        "The likely mistake is reading 0.006 as large because it has zeros."))
     out.append(b.section([
         b.activity_head("Your turn · Try It 9.10 · 3 minutes", "Interpret the result in plain words",
@@ -795,15 +969,15 @@ def slides_94():
             + line("Compare, decide, and write a conclusion a non-statistician can read.", 20, "#5d6670", top=16)
         ), 64, 210, 520, 300),
         card("THE ANSWER", (
-            answer("The p-value 0.025 is greater than α = 0.01. Do not reject " + H0 + ".", 24, top=10, fragment=0)
+            answer("The p-value 0.025 is greater than α = 0.01. Fail to reject " + H0 + " (do not reject).", 24, top=10, fragment=0)
             + answer("There is not sufficient evidence that the procedures improve the chance of having a boy.", 24, top=14, fragment=0)
         ), 620, 210, 596, 300),
-    ], "Try It 9.10. Ask them to compare first. The p-value is 0.025 and alpha is 0.01. Alpha is smaller than the p-value, so do not reject the null. "
+    ], "Try It 9.10. Ask them to compare first. The p-value is 0.025 and alpha is 0.01. Alpha is smaller than the p-value, so fail to reject the null. "
        "The conclusion in plain words: there is not sufficient evidence that the procedure improves the chances of having a boy. Not: the procedure does not work. "
        "The likely mistake is rejecting because 0.025 looks small. Small compared to what? The answer is alpha."))
     out.append(b.quick("p-values and decisions", [
         ("α = 0.05 and the p-value is 0.03. The decision is",
-         [("A", "Reject " + H0), ("B", "Do not reject " + H0), ("C", "Accept " + H0)], "A",
+         [("A", "Reject " + H0), ("B", "Fail to reject " + H0), ("C", "Accept " + H0)], "A",
          "0.05 &gt; 0.03."),
         ("The p-value is the probability of",
          [("A", "A sample this extreme or more, if " + H0 + " is true"), ("B", "That " + H0 + " is true"), ("C", "A Type II error")], "A",
@@ -818,7 +992,7 @@ def slides_94():
         "Low p-value, the null must go",
         [
             "The p-value is the probability of a sample this extreme or more, if " + H0 + " is true.",
-            "α &gt; p-value: reject " + H0 + ". α ≤ p-value: do not reject " + H0 + ".",
+            "α &gt; p-value: reject " + H0 + ". α ≤ p-value: fail to reject " + H0 + " (do not reject).",
             "Draw the graph, then write the conclusion in words.",
         ],
         ("Next · Full hypothesis tests", "Left, right, and two-tailed tests."),
