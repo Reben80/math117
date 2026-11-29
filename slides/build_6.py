@@ -130,7 +130,14 @@ def bell_at(left, top, width, height, heading="", mean=0.0, sd=1.0, shade=None,
         f'<line x1="{X(z0):.1f}" y1="{base:.1f}" x2="{X(z1):.1f}" y2="{base:.1f}" '
         f'stroke="#d5e0de" stroke-width="1.6"></line>',
     ]
+    # shade is one (lo, hi) range, or a list of ranges for a two-tailed p-value.
+    # shade_label is one text for every range, or a list with one text per range.
     if shade:
+        ranges = list(shade) if isinstance(shade[0], tuple) else [shade]
+    else:
+        ranges = []
+    labels = list(shade_label) if isinstance(shade_label, (list, tuple)) else [shade_label] * len(ranges)
+    for shade, shade_label in zip(ranges, labels):
         lo = z0 if shade[0] is None else max(z0, min(z1, z_of(shade[0])))
         hi = z1 if shade[1] is None else max(z0, min(z1, z_of(shade[1])))
         band = [z for z in zs if lo <= z <= hi]

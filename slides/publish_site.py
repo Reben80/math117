@@ -42,6 +42,8 @@ DECKS = [
     ("6", "9.2-errors", "9.2", "Type I and Type II errors", "Two ways a decision can be wrong, and the power of a test."),
     ("6", "9.3-distribution", "9.3", "The distribution for the test", "Normal or t, for a mean or a proportion."),
     ("6", "9.4-p-values", "9.4", "p-values and the decision", "Rare events, the p-value, and the reject or do not reject rule."),
+    ("7", "9.5-one-proportion", "9.5", "One population proportion", "A full z-test for one proportion, the tails, and the conclusion in words."),
+    ("7", "10.3-two-proportions", "10.3", "Two population proportions", "The z-test for a difference, with the pooled proportion."),
     ("S1", "s1-bootstrap", "12", "Bootstrap intervals", "Resample the data. The middle 95% of those proportions is the interval."),
 ]
 
@@ -57,7 +59,7 @@ WEEKS = [
     ("November 20 – 21", "Unit S1 · Bootstrap Confidence Intervals", "Introduction to Modern Statistics, chapter 12", "Homework, test, and discussion due November 21", "S1"),
     ("November 22 – 23", "Exam 2", "Units 4 and 5. Unit S1 is not on this exam. Use the Unit 4 · 7.3 prep deck for p-hat gaps.", "", ""),
     ("November 24 – 28", "Unit 6 · Hypothesis Testing, introduction", "OpenStax Introductory Statistics 2e, sections 9.1–9.4", "Homework, test, and discussion due November 28", "6"),
-    ("November 29 – December 1", "Unit 7 · Hypothesis testing for proportions", "OpenStax Introductory Statistics 2e, sections 9.5 and 10.3", "Homework, test, and discussion due December 1", ""),
+    ("December 7 – 10 (target)", "Unit 7 · Hypothesis testing for proportions", "OpenStax Introductory Statistics 2e, sections 9.5 and 10.3", "Homework, test, and discussion due dates to be confirmed", "7"),
     ("December 2 – 5", "Unit 8 · Hypothesis testing for means", "OpenStax Introductory Statistics 2e, sections 9.5, 10.1, and 10.4", "Homework, test, and discussion due December 5", ""),
 ]
 
