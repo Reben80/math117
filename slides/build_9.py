@@ -14,8 +14,8 @@ UNIT = "Unit 6 · Hypothesis testing, introduction"
 # The class graphs for 9.3 and 9.4 are not saved yet. Run M117.build("9.3") and
 # M117.build("9.4") from desmos_graphs.js, save each graph, and paste the URL here.
 # While the URL says PLACEHOLDER the decks show a marked placeholder card, not a link.
-b.GRAPHS["9.3"] = "https://www.desmos.com/calculator/PLACEHOLDER-9-3"
-b.GRAPHS["9.4"] = "https://www.desmos.com/calculator/PLACEHOLDER-9-4"
+b.GRAPHS["9.3"] = "https://www.desmos.com/calculator/1riykbboce"
+b.GRAPHS["9.4"] = "https://www.desmos.com/calculator/ndi1fog5fy"
 
 H0 = s.m(r"H_0")
 HA = s.m(r"H_a")
