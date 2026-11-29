@@ -100,8 +100,8 @@ def _panel(width, height):
 
 def bell_at(left, top, width, height, heading="", mean=0.0, sd=1.0, shade=None,
             marks=(), shade_label="", z0=-3.2, z1=3.2, pins=True, label_size=None,
-            extras=(), label_gap=64):
-    """A bell in the book's units. shade is (lo, hi); None means the edge of the window.
+            extras=(), label_gap=64, df=None):
+    """A bell in the book's units. df=None draws the normal curve; a number draws Student's t with that many degrees of freedom. shade is (lo, hi); None means the edge of the window.
     marks are (value, label) in the same units as the mean. A label may contain a newline.
     extras are (z, text) labels inside the plot."""
     stacked = any("\n" in str(label) for _, label in marks)
@@ -115,8 +115,13 @@ def bell_at(left, top, width, height, heading="", mean=0.0, sd=1.0, shade=None,
     def X(z):
         return pad_l + (z - z0) / (z1 - z0) * plot_w
 
+    def height_of(z):
+        if df is None:
+            return math.exp(-0.5 * z * z)
+        return (1 + z * z / df) ** (-(df + 1) / 2)
+
     def Y(z):
-        return pad_t + 4 + (1 - math.exp(-0.5 * z * z)) * (plot_h - 6)
+        return pad_t + 4 + (1 - height_of(z)) * (plot_h - 6)
 
     def z_of(x):
         return (x - mean) / sd

@@ -44,6 +44,9 @@ DECKS = [
     ("6", "9.4-p-values", "9.4", "p-values and the decision", "Rare events, the p-value, and the reject or do not reject rule."),
     ("7", "9.5-one-proportion", "9.5", "One population proportion", "A full z-test for one proportion, the tails, and the conclusion in words."),
     ("7", "10.3-two-proportions", "10.3", "Two population proportions", "The z-test for a difference, with the pooled proportion."),
+    ("8", "9.5-one-mean", "9.5", "One population mean", "A full test for one mean, with z or t, the tails, and the conclusion in words."),
+    ("8", "10.1-two-means", "10.1", "Two independent population means", "The Welch t-test for the difference between two means."),
+    ("8", "10.4-matched-pairs", "10.4", "Matched or paired samples", "Differences within pairs, a one-mean t-test, and the meaning of p and alpha."),
     ("S1", "s1-bootstrap", "12", "Bootstrap intervals", "Resample the data. The middle 95% of those proportions is the interval."),
 ]
 
@@ -60,7 +63,7 @@ WEEKS = [
     ("November 22 – 23", "Exam 2", "Units 4 and 5. Unit S1 is not on this exam. Use the Unit 4 · 7.3 prep deck for p-hat gaps.", "", ""),
     ("November 24 – 28", "Unit 6 · Hypothesis Testing, introduction", "OpenStax Introductory Statistics 2e, sections 9.1–9.4", "Homework, test, and discussion due November 28", "6"),
     ("December 7 – 10 (target)", "Unit 7 · Hypothesis testing for proportions", "OpenStax Introductory Statistics 2e, sections 9.5 and 10.3", "Homework, test, and discussion due dates to be confirmed", "7"),
-    ("December 15 – 16 (target)", "Unit 8 · Hypothesis testing for means", "OpenStax Introductory Statistics 2e, sections 9.5, 10.1, and 10.4", "Homework, test, and discussion due dates to be confirmed", ""),
+    ("December 15 – 16 (target)", "Unit 8 · Hypothesis testing for means", "OpenStax Introductory Statistics 2e, sections 9.5, 10.1, and 10.4", "Homework, test, and discussion due dates to be confirmed", "8"),
 ]
 
 # Saved class graphs. Each click opens that section's Desmos activity.
@@ -144,6 +147,15 @@ DESMOS = [
     ("7", "10.3", "10.3-two-proportions", "Calculator",
      "The same class graph, switched to two proportions with the pooled proportion.",
      "https://www.desmos.com/calculator/rtnongoaz7"),
+    ("8", "9.5", "9.5-one-mean", "Calculator",
+     "Class graph. One-mean t-test with unknown standard deviation, the tail choice, and the t curve shaded for the p-value. Preloaded with the test and book numbers.",
+     "https://www.desmos.com/calculator/tffp652tnl"),
+    ("8", "10.1", "10.1-two-means", "Calculator",
+     "The same class graph, switched to two independent means. The Welch degrees of freedom are not rounded.",
+     "https://www.desmos.com/calculator/tffp652tnl"),
+    ("8", "10.4", "10.4-matched-pairs", "Calculator",
+     "The same class graph, switched to matched pairs, with the mean and standard deviation of the differences.",
+     "https://www.desmos.com/calculator/tffp652tnl"),
     ("S1", "12", "s1-bootstrap", "Calculator",
      "Class graph. The consultant’s 0 to 0.113, and the book’s ten tapper resamples.",
      "https://www.desmos.com/calculator/ybx1acxbuo"),
@@ -160,6 +172,7 @@ DESMOS_UNITS = {
     "S1": ("Unit S1 · Bootstrap confidence intervals", "November 20–21"),
     "6": ("Unit 6 · Hypothesis testing, introduction", "November 24–28"),
     "7": ("Unit 7 · Hypothesis testing for proportions", "December 7–10 (target)"),
+    "8": ("Unit 8 · Hypothesis testing for means", "December 15–16 (target)"),
 }
 
 
@@ -218,6 +231,18 @@ def landing():
             ),
             "10.3-two-proportions": (
                 "https://www.desmos.com/calculator/rtnongoaz7",
+                None,
+            ),
+            "9.5-one-mean": (
+                "https://www.desmos.com/calculator/tffp652tnl",
+                None,
+            ),
+            "10.1-two-means": (
+                "https://www.desmos.com/calculator/tffp652tnl",
+                None,
+            ),
+            "10.4-matched-pairs": (
+                "https://www.desmos.com/calculator/tffp652tnl",
                 None,
             ),
             "s1-bootstrap": (
@@ -505,7 +530,7 @@ def landing():
 
 def desmos_page():
     # Unit 2 is six graphs, a 3 by 2 block. Unit 3 is four, a 2 by 2 block.
-    columns = {"2": 3, "3": 2, "4": 2, "5": 3, "6": 2, "7": 2, "S1": 2}
+    columns = {"2": 3, "3": 2, "4": 2, "5": 3, "6": 2, "7": 2, "8": 3, "S1": 2}
     groups = []
     for unit, (title, dates) in DESMOS_UNITS.items():
         cells = []
