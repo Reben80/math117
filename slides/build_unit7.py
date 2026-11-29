@@ -16,6 +16,7 @@ from build_9 import H0, HA, LABEL, answer, calc_line, head, line
 from build_9 import card as _card
 
 UNIT = "Unit 7 · Hypothesis testing for proportions"
+b.GRAPHS["7"] = "https://www.desmos.com/calculator/rtnongoaz7"
 Z = NormalDist()
 MUTED = "#5d6670"
 TEAL = "#2a6f7a"
@@ -58,20 +59,74 @@ def check(label, got, want, tol):
 
 
 # The Unit 7 chapter test, Form 1 key.
-Q3 = one_prop(44, 103, 0.45, "r")
-Q4 = one_prop(64, 379, 0.14, "t")
-Q5 = one_prop(145, 215, 0.71, "l")
-Q6 = one_prop(32, 315, 0.14, "l")
-Q7 = two_prop(229, 689, 178, 426, "l")
-check("Q3 z", round(Q3["z"], 3), -0.465, 0)
-check("Q4 z", round(Q4["z"], 3), 1.620, 0)
-check("Q4 p", Q4["p"], 0.1054, 0.0002)
-check("Q5 z", round(Q5["z"], 3), -1.150, 0)
-check("Q5 p", round(Q5["p"], 4), 0.1251, 0)
-check("Q6 z", round(Q6["z"], 3), -1.965, 0)
-check("Q6 p", round(Q6["p"], 4), 0.0247, 0)
-check("Q7 z", round(Q7["z"], 3), -2.881, 0)
-check("Q7 p", round(Q7["p"], 4), 0.0020, 0)
+#
+# Rounding path that reproduces every Form 1 key value (see unit-7-key-rounding.md):
+#   1. keep p-hat, pc and the standard error unrounded, round only the final z to 3 decimals;
+#   2. the p-value comes from the unrounded z and is shown to 4 decimals;
+#   3. for a two-tailed test the key doubles the tail area after rounding it to 4 decimals.
+# Rule 3 matters only for question 4, where the exact p-value is 0.1053 and the key says 0.1054.
+# The book's own examples use the exact value, so they do not use rule 3.
+def tail_p(z, tail):
+    return {"l": Z.cdf(z), "r": 1 - Z.cdf(z), "t": 2 * (1 - Z.cdf(abs(z)))}[tail]
+
+
+def key_p(z, tail):
+    if tail == "t":
+        return round(2 * round(1 - Z.cdf(abs(z)), 4), 4)
+    return round(tail_p(z, tail), 4)
+
+
+def with_key(res, tail):
+    res["tail"] = tail
+    res["zk"] = round(res["z"], 3)
+    res["pk"] = key_p(res["z"], tail)
+    res["p4"] = round(res["p"], 4)
+    return res
+
+
+def shown_digits(res, p0=None):
+    """The fewest decimals of p-hat (or the difference) and SE whose quotient gives the key's z."""
+    for d in (4, 5, 6):
+        num = round(res["diff"], d) if p0 is None else round(res["phat"], d) - p0
+        if round(num / round(res["se"], d), 3) == res["zk"]:
+            return d
+    raise SystemExit(f"no display precision reproduces z = {res['zk']}")
+
+
+def same_decision(label, res, alpha, reject):
+    """The decision must not depend on the rounding path."""
+    z = res["z"]
+    paths = [
+        res["p"], res["pk"],
+        tail_p(round(z, 3), res["tail"]),
+        tail_p(round(z, 2), res["tail"]),
+        round(tail_p(round(z, 2), res["tail"]), 4),
+    ]
+    for p in paths:
+        if (p <= alpha) != reject:
+            raise SystemExit(f"{label}: decision changes with the rounding path at p = {p}")
+
+
+Q3 = with_key(one_prop(44, 103, 0.45, "r"), "r")
+Q4 = with_key(one_prop(64, 379, 0.14, "t"), "t")
+Q5 = with_key(one_prop(145, 215, 0.71, "l"), "l")
+Q6 = with_key(one_prop(32, 315, 0.14, "l"), "l")
+Q7 = with_key(two_prop(229, 689, 178, 426, "l"), "l")
+check("Q3 z", Q3["zk"], -0.465, 0)
+check("Q4 z", Q4["zk"], 1.620, 0)
+check("Q4 p", Q4["pk"], 0.1054, 0)
+check("Q5 z", Q5["zk"], -1.150, 0)
+check("Q5 p", Q5["pk"], 0.1251, 0)
+check("Q6 z", Q6["zk"], -1.965, 0)
+check("Q6 p", Q6["pk"], 0.0247, 0)
+check("Q7 z", Q7["zk"], -2.881, 0)
+check("Q7 p", Q7["pk"], 0.0020, 0)
+same_decision("Q4", Q4, 0.01, False)
+same_decision("Q5", Q5, 0.10, False)
+same_decision("Q6", Q6, 0.01, False)
+same_decision("Q7", Q7, 0.05, True)
+D3, D4, D5, D6 = shown_digits(Q3, 0.45), shown_digits(Q4, 0.14), shown_digits(Q5, 0.71), shown_digits(Q6, 0.14)
+D7 = shown_digits(Q7)
 
 # Book examples.
 E917 = one_prop(53, 100, 0.50, "t")
@@ -284,7 +339,7 @@ def slides_95():
             + line("In 8.3, a confidence interval has no null value, so it uses p-hat. A test uses " + s.m(r"p_0") + ".", 21, top=12)
             + line("Same shape, different center.", 19, TEAL, top=14, weight=650)
         ), 656, 140, 560, 290),
-        calc_line("normaldist(p0, sqrt(p0*(1-p0)/n)).cdf(x/n)", "the left-tail area at p-hat", 470),
+        calc_line("normaldist(p0, sqrt(p0*(1-p0)/n)).cdf(x/n)", "the left-tail area at p-hat", 470, graph="7"),
         b.text_block(
             '<p style="margin:0;color:#1c242c;font-size:20px;line-height:1.35;">'
             '<span style="color:#2a6f7a;font-size:14px;font-weight:700;letter-spacing:0.12em;">TI-84</span>'
@@ -306,7 +361,7 @@ def slides_95():
             line("The area to the left of z.", 20, MUTED, top=8)
             + line(s.m(r"\text{p-value}=P(Z<z)"), 24, top=12)
             + line("Desmos: <span style=\"font-family:Menlo, Consolas, monospace;\">normaldist(0,1).cdf(z)</span>", 17, top=14)
-            + line("z = " + f(Q5["z"], 3) + " gives " + f(Q5["p"]), 21, TEAL, top=16, weight=650)
+            + line("z = " + f(Q5["zk"], 3) + " gives " + f(Q5["pk"]), 21, TEAL, top=16, weight=650)
         ), 64, 140, 360, 310),
         card("RIGHT-TAILED", (
             line("The area to the right of z.", 20, MUTED, top=8)
@@ -318,12 +373,12 @@ def slides_95():
             line("Double the tail beyond |z|.", 20, MUTED, top=8)
             + line(s.m(r"\text{p-value}=2\,P(Z>|z|)"), 24, top=12)
             + line("Desmos: <span style=\"font-family:Menlo, Consolas, monospace;\">2*(1-normaldist(0,1).cdf(abs(z)))</span>", 15, top=14)
-            + line("z = " + f(Q4["z"], 4) + " gives " + f(Q4["p"]), 21, TEAL, top=16, weight=650)
+            + line("z = " + f(Q4["z"], 4) + " gives " + f(Q4["pk"]), 21, TEAL, top=16, weight=650)
         ), 856, 140, 360, 310),
         note_line("Check the sign. If the sample points the wrong way for " + HA + ", the p-value is big. A right-tailed test with a negative z has a p-value above 0.5.", 480, size=21, color="#1c242c"),
         note_line("These z values come from test question 5, Example 9.19, and test question 4, coming up. The same z with a different " + HA + " gives a different p-value.", 560, size=19),
     ], "Three formulas, one for each tail. Left-tailed: the p-value is the area to the left of z, cdf of z. Right-tailed: the area to the right, one minus the cdf. Two-tailed: double the area beyond the absolute value of z. "
-       "The numbers: z of negative 1.150 left-tailed gives 0.1251. z of 2.3163 right-tailed gives 0.0103. z of 1.6195 two-tailed gives 0.1053. We will see each of these in the examples. "
+       "The numbers: z of negative 1.150 left-tailed gives 0.1251. z of 2.3163 right-tailed gives 0.0103. z of 1.6195 two-tailed gives 0.1054, the test key's value. We will see each of these in the examples. "
        "A good habit: look at the sign of z first. If the alternative says greater than and z is negative, the sample points the wrong way and the p-value will be larger than one half. "
        "The likely mistake is forgetting to double for a two-tailed test."))
 
@@ -365,7 +420,7 @@ def slides_95():
         card("CONCLUSION", (
             answer("At the 1% level of significance, the sample data do not show sufficient evidence that the percentage of first-time brides who are younger than their grooms is different from 50%.", 19, top=0, fragment=1)
         ), 656, 370, 560, 190),
-        calc_line("2*(1-normaldist(0,1).cdf(0.6))", "0.5485, the book's value", 600),
+        calc_line("2*(1-normaldist(0,1).cdf(0.6))", "0.5485, the book's value", 600, graph="7"),
     ], "The p-value is two-tailed. Z is 0.6, so we want the area above 0.6, which is about 0.2743, and we double it: 0.5485. The graph on the left shades 0.2743 in each tail. "
        "Compare with alpha, 0.01. The p-value 0.5485 is much bigger, so we fail to reject the null. "
        "The conclusion in words: at the 1 percent level, the data do not show sufficient evidence that the percentage is different from 50 percent. We do not say it is exactly 50 percent. "
@@ -384,11 +439,11 @@ def slides_95():
         card("THE WORK", (
             answer(s.m(r"\hat{p}=\dfrac{44}{103}=0.4272"), 22, top=0, fragment=0)
             + answer(s.m(r"\sqrt{\dfrac{0.45\cdot0.55}{103}}=0.0490"), 22, top=8, fragment=1)
-            + answer(s.m(r"z=\dfrac{0.4272-0.45}{0.0490}=" + f(Q3["z"], 3)), 26, top=12, fragment=2)
-            + answer("z is negative: the sample proportion is below 0.45. A right-tailed p-value would be " + f(Q3["p"], 4) + ".", 19, top=14, fragment=3)
+            + answer(s.m(r"z=\dfrac{0.4272-0.45}{0.0490}=" + f(Q3["zk"], 3)), 26, top=12, fragment=2)
+            + answer("z is negative: the sample proportion is below 0.45. A right-tailed p-value would be " + f(Q3["pk"], 4) + ".", 19, top=14, fragment=3)
         ), 620, 210, 596, 330),
         note_line("A claim of \"at least 45%\" would normally give " + s.m(r"H_a: p < 0.45") + ". This question gives you " + s.m(r"H_a: p > 0.45") + ", so work with what is stated.", 565, size=19),
-        calc_line("(44/103-0.45)/sqrt(0.45*0.55/103)", "−0.465", 625),
+        calc_line("(44/103-0.45)/sqrt(0.45*0.55/103)", "−0.465", 625, graph="7"),
     ], "Chapter test question 3 asks only for the test statistic. Give them three minutes. Note the hypotheses are given in the problem. Null p equals 0.45, alternative p greater than 0.45. "
        "Click through. p-hat is 44 over 103, 0.4272. The standard error is the square root of 0.45 times 0.55 over 103, 0.0490. z is the difference, negative 0.0228, over 0.0490, which is negative 0.465. The key says negative 0.465. "
        "Say out loud that the sample proportion is below 0.45, so z is negative. Pointing the wrong way for a greater-than alternative. The p-value would be 0.6792, which is nowhere near rejecting. "
@@ -408,9 +463,9 @@ def slides_95():
         ), 64, 140, 560, 500),
         card("CHECK AND COMPUTE", (
             line(s.m(r"np_0=53.06") + ", " + s.m(r"nq_0=325.94") + ". Both greater than 5.", 19, MUTED, top=10)
-            + answer(s.m(r"\hat{p}=\dfrac{64}{379}=" + f(q["phat"], 4)), 22, top=10, fragment=2)
-            + answer(s.m(r"\sqrt{\dfrac{0.14\cdot0.86}{379}}=" + f(q["se"], 4)), 22, top=8, fragment=3)
-            + answer(s.m(r"z=\dfrac{" + f(q["phat"], 4) + "-0.14}{" + f(q["se"], 4) + r"}=" + f(q["z"], 3)), 26, top=10, fragment=4)
+            + answer(s.m(r"\hat{p}=\dfrac{64}{379}=" + f(q["phat"], D4)), 22, top=10, fragment=2)
+            + answer(s.m(r"\sqrt{\dfrac{0.14\cdot0.86}{379}}=" + f(q["se"], D4)), 22, top=8, fragment=3)
+            + answer(s.m(r"z=\dfrac{" + f(q["phat"], D4) + "-0.14}{" + f(q["se"], D4) + r"}=" + f(q["zk"], 3)), 26, top=10, fragment=4)
             + line("The WAMAP test statistic is <b>z</b>, not t, because " + H0 + " is about a proportion.", 18, MUTED, top=16)
         ), 656, 140, 560, 500),
     ], "Chapter test question 4. Read the story. Only 14 percent voted last time, and the question asks whether participation will change. Change means different, so the alternative is not equal. "
@@ -425,21 +480,22 @@ def slides_95():
         head("Voter turnout, continued", "p-value, then the decision", 40),
         tail_bell(
             64, 130, 560, 330, "THE CURVE UNDER H0 · CENTER 0.14", 0.14, q["se"], "t", q["phat"] - 0.14,
-            [(0.14, "0.14"), (q["phat"], "0.1689")], label=f(q["p"] / 2), label_size=16, label_gap=70,
+            [(0.14, "0.14"), (q["phat"], "0.1689")], label=f(q["pk"] / 2), label_size=16, label_gap=70,
         ),
         card("p-VALUE AND DECISION", (
-            line(s.m(r"\text{p-value}=2\,P(Z>1.6195)=" + f(q["p"])), 22, top=10)
+            line(s.m(r"P(Z>1.6195)=" + f(q["pk"] / 2)), 22, top=10)
+            + line(s.m(r"\text{p-value}=2(" + f(q["pk"] / 2) + ")=" + f(q["pk"])), 22, top=6)
             + line("The p-value is <b>&gt;</b> " + s.m(r"\alpha=0.01") + ".", 22, top=10)
             + answer("Fail to reject " + H0 + ". (Not \"accept\".)", 24, top=14, fragment=0)
-            + line("The WAMAP key shows 0.1054. A calculator gives 0.1053. Same answer to three places.", 16, MUTED, top=16)
+            + line("The key doubles the tail after rounding it to 0.0527. Every digit of the tail, 0.052668, doubles to " + f(q["p4"]) + ". Same decision.", 16, MUTED, top=16)
         ), 656, 130, 560, 330),
-        calc_line("2*(1-normaldist(0,1).cdf(1.6195))", "0.1053", 490),
+        calc_line("2*round(1-normaldist(0,1).cdf(1.6195),4)", "0.1054, the key. Without round( ) the tail doubles to 0.1053.", 490, graph="7"),
         note_line("The p-value is not the probability that " + H0 + " is true. It is the chance of a sample this far from 0.14, or farther, if the proportion is 0.14.", 560, size=20, color="#1c242c"),
-    ], "The p-value is two-tailed. z is 1.6195, the area above is about 0.0527, double it, 0.1053. The graph shades about 0.053 in each tail. "
-       "The WAMAP key for this question prints 0.1054 and a calculator gives 0.1053. The difference is in the fourth decimal and comes from how the software computes the normal area. If WAMAP marks 0.1053 wrong on your version, try 0.1054. "
+    ], "The p-value is two-tailed. z is 1.6195, the area above is about 0.0527, double it, 0.1054. The graph shades about 0.053 in each tail. "
+       "The key for this question prints 0.1054. The area to the right of 1.6195 is 0.052668, which is 0.0527 to four places, and doubling 0.0527 gives 0.1054. A calculator that keeps every digit and then doubles gives 0.1053. That is the only key value that depends on the rounding path. If a student types 0.1053 and WAMAP marks it wrong, 0.1054 is what the key holds. The decision is the same. "
        "Compare with alpha 0.01. The p-value is greater than alpha, so the decision is fail to reject. Always use the words fail to reject. The WAMAP menu also has accept, and that is never the right choice. "
        "A quick reminder from last unit: the p-value is not the probability that the null is true. It assumes the null and asks how likely a sample this extreme is. "
-       "The likely mistake is picking reject because 0.1053 looks small. Compare it with alpha."))
+       "The likely mistake is picking reject because 0.1054 looks small. Compare it with alpha."))
 
     out.append(b.section([
         b.backdrop(),
@@ -467,16 +523,16 @@ def slides_95():
                         "Test " + s.m(r"H_0: p = 0.71") + " against " + s.m(r"H_a: p < 0.71") + " at α = 0.10. A sample of n = 215 has 145 successes."),
         tail_bell(
             64, 190, 520, 330, "THE CURVE UNDER H0 · CENTER 0.71", 0.71, Q5["se"], "l", Q5["phat"],
-            [(0.71, "0.71"), (Q5["phat"], "0.6744")], label=f(Q5["p"]), label_size=16, label_gap=70,
+            [(0.71, "0.71"), (Q5["phat"], "0.6744")], label=f(Q5["pk"]), label_size=16, label_gap=70,
         ),
         card("THE WORK", (
-            answer(s.m(r"\hat{p}=\dfrac{145}{215}=" + f(Q5["phat"], 4)) + " &nbsp; " + s.m(r"np_0=152.65") + ", " + s.m(r"nq_0=62.35"), 20, top=0, fragment=0)
-            + answer(s.m(r"z=\dfrac{" + f(Q5["phat"], 4) + "-0.71}{" + f(Q5["se"], 4) + "}=" + f(Q5["z"], 3)), 24, top=10, fragment=1)
-            + answer("p-value " + s.m(r"=P(Z<" + f(Q5["z"], 3) + ")=" + f(Q5["p"], 4)), 24, top=10, fragment=2)
+            answer(s.m(r"\hat{p}=\dfrac{145}{215}=" + f(Q5["phat"], D5)) + " &nbsp; " + s.m(r"np_0=152.65") + ", " + s.m(r"nq_0=62.35"), 20, top=0, fragment=0)
+            + answer(s.m(r"z=\dfrac{" + f(Q5["phat"], D5) + "-0.71}{" + f(Q5["se"], D5) + "}=" + f(Q5["zk"], 3)), 24, top=10, fragment=1)
+            + answer("p-value " + s.m(r"=P(Z<" + f(Q5["zk"], 3) + ")=" + f(Q5["pk"], 4)), 24, top=10, fragment=2)
             + answer("The p-value is <b>greater than</b> α = 0.10. Fail to reject " + H0 + ".", 22, top=10, fragment=3)
             + answer("The sample data suggest the population proportion is <b>not significantly less than 0.71</b> at α = 0.10.", 20, top=10, fragment=4)
         ), 616, 190, 600, 400),
-        calc_line("normaldist(0,1).cdf(-1.150)", "0.1251", 625),
+        calc_line("normaldist(0,1).cdf(-1.150)", "0.1251", 625, graph="7"),
     ], "Chapter test question 5, a left-tailed test. Five minutes. The problem gives the hypotheses, the level of significance 0.10, n equal 215 and 145 successes. "
        "Click through. p-hat is 145 over 215, 0.6744. The conditions are fine: 215 times 0.71 is 152.65 and 215 times 0.29 is 62.35. z is negative 1.150. The key says negative 1.150. "
        "The p-value is the area to the left of z, 0.1251. The key says 0.1251. Compare with alpha 0.10: 0.1251 is greater than 0.10, so fail to reject. "
@@ -497,9 +553,9 @@ def slides_95():
         ), 64, 140, 560, 500),
         card("CHECK AND COMPUTE", (
             line(s.m(r"np_0=44.1") + ", " + s.m(r"nq_0=270.9") + ". Both greater than 5.", 19, MUTED, top=10)
-            + answer(s.m(r"\hat{p}=\dfrac{32}{315}=" + f(s6["phat"], 4)), 22, top=10, fragment=2)
-            + answer(s.m(r"\sqrt{\dfrac{0.14\cdot0.86}{315}}=" + f(s6["se"], 4)), 22, top=8, fragment=3)
-            + answer(s.m(r"z=\dfrac{" + f(s6["phat"], 4) + "-0.14}{" + f(s6["se"], 4) + "}=" + f(s6["z"], 3)), 26, top=10, fragment=4)
+            + answer(s.m(r"\hat{p}=\dfrac{32}{315}=" + f(s6["phat"], D6)), 22, top=10, fragment=2)
+            + answer(s.m(r"\sqrt{\dfrac{0.14\cdot0.86}{315}}=" + f(s6["se"], D6)), 22, top=8, fragment=3)
+            + answer(s.m(r"z=\dfrac{" + f(s6["phat"], D6) + "-0.14}{" + f(s6["se"], D6) + "}=" + f(s6["zk"], 3)), 26, top=10, fragment=4)
             + line("The sample proportion is below 0.14, so z is negative.", 18, MUTED, top=16)
         ), 656, 140, 560, 500),
     ], "Chapter test question 6, the sleep apnea study. Fourteen percent of all Americans have sleep apnea. A researcher suspects a lower percentage of inner-city residents have it. Lower is a less-than alternative, so left-tailed. "
@@ -512,17 +568,17 @@ def slides_95():
         head("Sleep apnea, continued", "p-value, decision, conclusion", 38),
         tail_bell(
             64, 130, 560, 330, "THE CURVE UNDER H0 · CENTER 0.14", 0.14, s6["se"], "l", s6["phat"],
-            [(0.14, "0.14"), (s6["phat"], "0.1016")], label=f(s6["p"]), label_size=16, label_gap=70,
+            [(0.14, "0.14"), (s6["phat"], "0.1016")], label=f(s6["pk"]), label_size=16, label_gap=70,
         ),
         card("p-VALUE AND DECISION", (
-            line(s.m(r"\text{p-value}=P(Z<" + f(s6["z"], 3) + ")=" + f(s6["p"])), 22, top=10)
+            line(s.m(r"\text{p-value}=P(Z<" + f(s6["zk"], 3) + ")=" + f(s6["pk"])), 22, top=10)
             + line("The p-value is <b>&gt;</b> " + s.m(r"\alpha=0.01") + ".", 22, top=10)
             + answer("Fail to reject " + H0 + ".", 26, top=14, fragment=0)
         ), 656, 130, 560, 200),
         card("CONCLUSION", (
             answer("The data suggest the population proportion is not significantly smaller than 14% at α = 0.01, so there is <b>not sufficient evidence</b> to conclude that the proportion of inner-city residents with sleep apnea is smaller than 14%.", 18, top=0, fragment=1)
         ), 656, 350, 560, 220),
-        calc_line("normaldist(0,1).cdf(-1.965)", "0.0247", 490),
+        calc_line("normaldist(0,1).cdf(-1.965)", "0.0247", 490, graph="7"),
         note_line("At α = 0.05 the same p-value would reject. The level α is chosen before the data, and it can change the decision.", 592, size=20),
     ], "Left-tailed, so the p-value is the area to the left of z equals negative 1.965. That is 0.0247. The key says 0.0247. "
        "Compare with alpha, 0.01. The p-value is greater than alpha, so we fail to reject. The conclusion: not sufficient evidence that the proportion of inner-city residents with sleep apnea is smaller than 14 percent. The key's option is the one with not sufficient evidence. "
@@ -595,7 +651,7 @@ def slides_95():
             + line("p-value = " + f(E919["p"]) + " &gt; 0.01. <b>Fail to reject</b> " + H0 + ".", 21, top=8)
             + line("Close call: 0.0103 is barely above 0.01. The book suggests more tests.", 18, TEAL, top=8, weight=650)
         ), 656, 140, 560, 480),
-        calc_line("2*(1-normaldist(0,1).cdf(abs(-0.356)))", "0.7216 &nbsp; and &nbsp; 1-normaldist(0,1).cdf(2.3163) = 0.0103", 640),
+        calc_line("2*(1-normaldist(0,1).cdf(abs(-0.356)))", "0.7216 &nbsp; and &nbsp; 1-normaldist(0,1).cdf(2.3163) = 0.0103", 640, graph="7"),
     ], "Two more from the book. Example 9.18: a consumer group suspects 30 percent of households have three cell phones. A company thinks it is not 30. A survey of 150 households found 43. Not equal, so two-tailed. The level of significance is not given, so use 0.05. "
        "p-hat is 43 over 150, 0.2867, z is negative 0.356, and the two-tailed p-value is 0.7216. That is greater than 0.05, so fail to reject. Not sufficient evidence the proportion is not 30 percent. "
        "Example 9.19: the flea shampoo poem. The new shampoo should kill more than 25 percent. 17 of 42 fleas were killed, p-hat 0.4048. z is 2.3163. Right-tailed p-value 0.0103. Alpha is 0.01. The p-value is just above alpha, so fail to reject. "
@@ -653,8 +709,9 @@ def slides_95():
         ],
         ("10.3 Two proportions", "Compare two groups with a pooled proportion."),
         "Homework: OpenStax 9.5, items 80, 83, 84, 98–100, 104, 105, and 107–111. The other 9.5 problems are for means, in Unit 8.",
-        "The Desmos lines on the slides give each p-value in one command. A class graph for Unit 7 is not built yet. "
+        "The Desmos lines on the slides give each p-value in one command. The class graph is the same test in one place: switch between one and two proportions, pick the tail, and the curve shades the p-value. It is preloaded with the test and book numbers. "
         "The other section 9.5 homework items are tests for a mean, and they belong with Unit 8.",
+        graph="7",
     ))
     return out
 
@@ -667,7 +724,8 @@ MONO = '<span style="font-family:Menlo, Consolas, monospace;">'
 def diff_bell(left, top, width, height, res, tail, heading="THE CURVE UNDER H0 · CENTER 0", label=None, label_size=16):
     """The sampling distribution of p-hat 1 minus p-hat 2 when H0 is true."""
     cut = abs(res["diff"]) if tail == "t" else res["diff"]
-    shown = label if label is not None else f(res["p"] / 2 if tail == "t" else res["p"])
+    pv = res.get("pk", res["p"])
+    shown = label if label is not None else f(pv / 2 if tail == "t" else pv)
     return tail_bell(
         left, top, width, height, heading, 0, res["se"], tail, cut,
         [(0, "0"), (res["diff"], f(res["diff"], 4))], label=shown, label_size=label_size, label_gap=70,
@@ -777,7 +835,7 @@ def slides_103():
             + line("Two-tailed: " + s.m(r"2\,P(Z>|z|)"), 22, top=8)
             + line("Same as 9.5.", 18, TEAL, top=10, weight=650)
         ), 736, 140, 480, 300),
-        calc_line("normaldist(0, sqrt(pc*(1-pc)*(1/n1+1/n2))).cdf(x1/n1-x2/n2)", "the left-tail area of the difference", 475),
+        calc_line("normaldist(0, sqrt(pc*(1-pc)*(1/n1+1/n2))).cdf(x1/n1-x2/n2)", "the left-tail area of the difference", 475, graph="7"),
         b.text_block(
             '<p style="margin:0;color:#1c242c;font-size:20px;line-height:1.35;">'
             '<span style="color:#2a6f7a;font-size:14px;font-weight:700;letter-spacing:0.12em;">TI-84</span>'
@@ -824,7 +882,7 @@ def slides_103():
         card("CONCLUSION", (
             answer("At the 1% level of significance, the sample data do not show sufficient evidence of a difference in the proportions of adult patients who still had hives after 30 minutes on medication A and medication B.", 18, top=0, fragment=1)
         ), 656, 370, 560, 200),
-        calc_line("2*(1-normaldist(0,1).cdf(1.4744))", "0.1404, the book's value", 600),
+        calc_line("2*(1-normaldist(0,1).cdf(1.4744))", "0.1404, the book's value", 600, graph="7"),
     ], "The p-value is two-tailed. z is 1.474, so the area above is about 0.0702, and doubling gives 0.1404. The graph shades 0.0702 in each tail, at plus and minus 0.04. "
        "Compare with alpha 0.01. The p-value 0.1404 is much larger, so fail to reject the null. Conclusion: not sufficient evidence of a difference between the two medications. "
        "The observed difference of 4 percentage points could easily be chance with samples this size. It does not show that the medicines work the same. "
@@ -844,7 +902,7 @@ def slides_103():
             + answer("p-value " + s.m("=" + f(T108["p"])) + " &lt; 0.05. <b>Reject</b> " + H0 + ".", 22, top=10, fragment=3)
             + answer("Sufficient evidence of a difference in the proportions of valves that crack under 4,500 psi.", 19, top=10, fragment=4)
         ), 616, 215, 600, 330),
-        calc_line("2*(1-normaldist(0,1).cdf(2.076))", "0.0379", 575),
+        calc_line("2*(1-normaldist(0,1).cdf(2.076))", "0.0379", 575, graph="7"),
     ], "Try It 10.8. Four minutes. Two valves, Valve A and Valve B, 15 of 100 and 6 of 100 cracked. The book says there is a difference to test, so two-tailed, alpha 0.05. "
        "Click through. Null p1 equals p2, alternative not equal. The pooled proportion is 21 over 200, 0.105. The standard error is about 0.0434. z is 0.09 over 0.0434, 2.076. The two-tailed p-value is 0.0379. That is less than 0.05, so reject. "
        "Sufficient evidence of a difference between the proportions of valves that crack. Note the same difference of 0.09 between the sample proportions would not have been significant with smaller samples. "
@@ -886,7 +944,7 @@ def slides_103():
         card("CONCLUSION", (
             answer("At the 1% level of significance, the sample data do not show sufficient evidence that the proportion of women not wearing seat belts is less than the proportion of men not wearing seat belts.", 18, top=0, fragment=1)
         ), 656, 350, 560, 200),
-        calc_line("normaldist(0,1).cdf(-1.2565)", "0.1045", 600),
+        calc_line("normaldist(0,1).cdf(-1.2565)", "0.1045", 600, graph="7"),
     ], "Left-tailed, so the p-value is the area to the left of z equals negative 1.2565. That is 0.1045, matching the book. "
        "Compare with alpha 0.01. 0.1045 is greater, so fail to reject. Not sufficient evidence that the proportion of women not wearing seat belts is less than the proportion of men. "
        "Notice what the sample showed: women 7.2 percent, men 8.2 percent, a difference in the direction of the claim. With over 2000 in each group, the data still do not meet the 1 percent standard. "
@@ -906,7 +964,7 @@ def slides_103():
             + answer("Right-tailed p-value " + s.m("=" + f(T109["p"])) + " &gt; 0.01. <b>Fail to reject</b> " + H0 + ".", 21, top=10, fragment=3)
             + answer("The sample is the wrong way for the claim: men are lower. z is negative, so the right-tail p-value is large.", 18, top=10, fragment=4)
         ), 616, 215, 600, 330),
-        calc_line("1-normaldist(0,1).cdf(-0.5195)", "0.6983", 575),
+        calc_line("1-normaldist(0,1).cdf(-0.5195)", "0.6983", 575, graph="7"),
     ], "Try It 10.9. Four minutes. The proportion of men favoring tea is more than the proportion of women favoring tea. If men are group 1, the alternative is p1 greater than p2, right-tailed. Alpha 0.01. "
        "Click through. The sample proportions are 16 over 230, 0.0696, and 18 over 218, 0.0826. So men are actually lower than women in the sample. The pooled proportion is 34 over 448, 0.0759. z is negative 0.5195, about negative 0.520. The right-tail p-value is 0.6983. Fail to reject. "
        "This is the test where the data point the wrong way. A sample that goes against the alternative gives a p-value above one half and a negative z. "
@@ -951,7 +1009,7 @@ def slides_103():
         card("CONCLUSION", (
             answer("At the 5% level of significance, the sample data show sufficient evidence that a larger proportion of younger adults own electric vehicles than older adults.", 19, top=0, fragment=1)
         ), 656, 350, 560, 200),
-        calc_line("1-normaldist(0,1).cdf(2.4257)", "0.0076", 600),
+        calc_line("1-normaldist(0,1).cdf(2.4257)", "0.0076", 600, graph="7"),
     ], "Right-tailed, so the p-value is the area to the right of z equals 2.426. About 0.0076. The graph shades the right tail beyond 0.05. "
        "The p-value is less than alpha 0.05, so reject the null. Sufficient evidence that a larger proportion of younger adults own electric vehicles. "
        "Contrast with the last two examples. There the observed difference was small compared with the standard error. Here, with 10 percent against 5 percent, the difference is 2.4 standard errors from zero in the direction of the claim. "
@@ -1012,10 +1070,10 @@ def slides_103():
         ), 64, 140, 560, 330),
         card("POOLED PROPORTION AND z", (
             answer(s.m(r"p_c=\dfrac{229+178}{689+426}=\dfrac{407}{1115}=" + f(q7["pc"], 4)), 20, top=0, fragment=2)
-            + answer(s.m(r"\text{SE}=\sqrt{" + f(q7["pc"], 4) + r"(1-" + f(q7["pc"], 4) + r")\left(\dfrac1{689}+\dfrac1{426}\right)}=" + f(q7["se"], 5)), 18, top=8, fragment=3)
-            + answer(s.m(r"z=\dfrac{" + f(q7["diff"], 5) + "}{" + f(q7["se"], 5) + "}=" + f(q7["z"], 3)), 26, top=12, fragment=4)
+            + answer(s.m(r"\text{SE}=\sqrt{" + f(q7["pc"], 4) + r"(1-" + f(q7["pc"], 4) + r")\left(\dfrac1{689}+\dfrac1{426}\right)}=" + f(q7["se"], D7)), 18, top=8, fragment=3)
+            + answer(s.m(r"z=\dfrac{" + f(q7["diff"], D7) + "}{" + f(q7["se"], D7) + "}=" + f(q7["zk"], 3)), 26, top=12, fragment=4)
         ), 656, 140, 560, 330),
-        calc_line("(229/689-178/426)/sqrt((407/1115)*(1-407/1115)*(1/689+1/426))", "−2.881", 500),
+        calc_line("(229/689-178/426)/sqrt((407/1115)*(1-407/1115)*(1/689+1/426))", "−2.881", 500, graph="7"),
         note_line("If you used p-hat 1 and p-hat 2 in the standard error instead of the pooled proportion, z would be a little different. A test uses the pooled value.", 570, size=19),
     ], "The sample proportions: 229 over 689 is 0.3324 and 178 over 426 is 0.4178. The difference is negative 0.0854, in the direction of the alternative: the group that lived together is lower. "
        "Pooled proportion: add the successes, 229 plus 178 is 407, and the sample sizes, 689 plus 426 is 1115. 407 over 1115 is 0.3650. "
@@ -1028,14 +1086,14 @@ def slides_103():
         head("Living together, continued", "p-value, decision, conclusion", 38),
         diff_bell(64, 130, 560, 340, q7, "l", "THE CURVE UNDER H0 · CENTER 0, SE 0.0297"),
         card("p-VALUE AND DECISION", (
-            line(s.m(r"P(Z<" + f(q7["z"], 3) + ")=" + f(q7["p"])), 22, top=10)
+            line(s.m(r"P(Z<" + f(q7["zk"], 3) + ")=" + f(q7["pk"])), 22, top=10)
             + line("The p-value is <b>≤</b> " + s.m(r"\alpha=0.05") + ".", 22, top=10)
             + answer("Reject " + H0 + ".", 26, top=14, fragment=0)
         ), 656, 130, 560, 200),
         card("CONCLUSION", (
             answer("At α = 0.05 there is sufficient evidence that the percent of <b>all</b> couples who live together before marriage and are divorced within five years is smaller than the percent of <b>all</b> couples who live apart before marriage.", 18, top=0, fragment=1)
         ), 656, 350, 560, 230),
-        calc_line("normaldist(0,1).cdf(-2.881)", "0.0020", 600),
+        calc_line("normaldist(0,1).cdf(-2.881)", "0.0020", 600, graph="7"),
     ], "Left-tailed, so the p-value is the area to the left of z equals negative 2.881. That is 0.0020. The key says 0.0020. "
        "The p-value is less than or equal to alpha, 0.05, so reject the null. In the WAMAP menu, the p-value is less than or equal to alpha. "
        "The conclusion, in words. The results are statistically significant, so there is sufficient evidence that the percent of all couples who live together before they get married and divorce within five years is smaller than the percent of all couples who live apart. All couples, not just the sample. "
@@ -1127,8 +1185,9 @@ def slides_103():
         ],
         ("Unit 8 · Hypothesis testing for means", "One mean and two means, sections 9.5, 10.1, and 10.4."),
         "Homework: OpenStax 10.3, items 99, 100, 102, 106–110, and 112. Items 101 and 111 are for means.",
-        "The Desmos lines on the slides give each p-value in one command. A class graph for Unit 7 is not built yet. "
+        "The Desmos lines on the slides give each p-value in one command. The class graph is the same test in one place: switch between one and two proportions, pick the tail, and the curve shades the p-value. It is preloaded with the test and book numbers. "
         "Items 103 to 105 use a p-value printed in the book that matches the left tail, so check the tail direction before trusting the book's answer.",
+        graph="7",
     ))
     return out
 
