@@ -130,6 +130,12 @@ DESMOS = [
     ("5", "8.3", "8.3-proportion", "Notebook",
      "The same examples as a short lesson: sample proportion, error bound, and plus four.",
      "https://www.desmos.com/notebook/z7eemsa93g"),
+    ("6", "9.3", "9.3-distribution", "Calculator",
+     "Class graph. The standard error for a mean and for a proportion, and the t degrees of freedom.",
+     "https://www.desmos.com/calculator/1riykbboce"),
+    ("6", "9.4", "9.4-p-values", "Calculator",
+     "Class graph. Right-tail p-values with normaldist, and the alpha versus p-value decision.",
+     "https://www.desmos.com/calculator/ndi1fog5fy"),
     ("S1", "12", "s1-bootstrap", "Calculator",
      "Class graph. The consultant’s 0 to 0.113, and the book’s ten tapper resamples.",
      "https://www.desmos.com/calculator/ybx1acxbuo"),
@@ -144,6 +150,7 @@ DESMOS_UNITS = {
     "4": ("Unit 4 · The normal distribution", "November 12–16"),
     "5": ("Unit 5 · Confidence intervals", "November 17–19"),
     "S1": ("Unit S1 · Bootstrap confidence intervals", "November 20–21"),
+    "6": ("Unit 6 · Hypothesis testing, introduction", "November 24–28"),
 }
 
 
@@ -187,6 +194,14 @@ def landing():
             "8.3-proportion": (
                 "https://www.desmos.com/calculator/82gqmz8nj9",
                 "https://www.desmos.com/notebook/z7eemsa93g",
+            ),
+            "9.3-distribution": (
+                "https://www.desmos.com/calculator/1riykbboce",
+                None,
+            ),
+            "9.4-p-values": (
+                "https://www.desmos.com/calculator/ndi1fog5fy",
+                None,
             ),
             "s1-bootstrap": (
                 "https://www.desmos.com/calculator/ybx1acxbuo",
@@ -473,7 +488,7 @@ def landing():
 
 def desmos_page():
     # Unit 2 is six graphs, a 3 by 2 block. Unit 3 is four, a 2 by 2 block.
-    columns = {"2": 3, "3": 2, "4": 2, "5": 3, "S1": 2}
+    columns = {"2": 3, "3": 2, "4": 2, "5": 3, "6": 2, "S1": 2}
     groups = []
     for unit, (title, dates) in DESMOS_UNITS.items():
         cells = []
