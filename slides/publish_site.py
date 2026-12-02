@@ -13,7 +13,7 @@ DOCS = ROOT / "docs"
 LIB_SOURCE = SLIDES / "1.1-key-terms" / "lib"
 
 # unit, folder, section number, name, blurb
-PRESERVED = ("calculators", "units-4-5-review")
+PRESERVED = ("calculators", "units-4-5-review", "units-6-8-review")
 
 DECKS = [
     ("1", "1.1-key-terms", "1.1", "Key terms", "Statistics, probability, and the six words in every study."),
@@ -64,6 +64,7 @@ WEEKS = [
     ("November 24 – 28", "Unit 6 · Hypothesis Testing, introduction", "OpenStax Introductory Statistics 2e, sections 9.1–9.4", "Homework, test, and discussion due November 28", "6"),
     ("December 7 – 10 (target)", "Unit 7 · Hypothesis testing for proportions", "OpenStax Introductory Statistics 2e, sections 9.5 and 10.3", "Homework, test, and discussion due dates to be confirmed", "7"),
     ("December 15 – 16 (target)", "Unit 8 · Hypothesis testing for means", "OpenStax Introductory Statistics 2e, sections 9.5, 10.1, and 10.4", "Homework, test, and discussion due dates to be confirmed", "8"),
+    ("Date to be confirmed", "Exam 3", "Units 6, 7, and 8", "", ""),
 ]
 
 # Saved class graphs. Each click opens that section's Desmos activity.
@@ -303,6 +304,17 @@ def landing():
             '</div>'
         ),
     ]
+    exam3_cards = [
+        (
+            '<div class="card">'
+            '<a class="cardlink" href="units-6-8-review/">'
+            '<p class="num">Review</p>'
+            '<h2>Units 6–8 solutions</h2>'
+            '<p class="blurb">Click Show answer after you try each WAMAP review question. Desmos tips included.</p>'
+            '</a>'
+            '</div>'
+        ),
+    ]
     weeks = []
     for dates, title, source, due, unit in WEEKS:
         exam = title.startswith("Exam")
@@ -311,6 +323,8 @@ def landing():
         cards = cards_by_unit.get(unit, [])
         if title == "Exam 2":
             cards = list(exam2_cards)
+        elif title == "Exam 3":
+            cards = list(exam3_cards)
         decks_html = f'<div class="grid">{"".join(cards)}</div>' if cards else ""
         weeks.append(
             f'<li class="{klass}">'

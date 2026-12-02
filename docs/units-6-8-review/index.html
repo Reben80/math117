@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH 117 · Units 6–8 Review</title>
+<link rel="stylesheet" href="../lib/fonts/montserrat/montserrat.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '\\[', right: '\\]', display: true},
+      {left: '$', right: '$', display: false},
+      {left: '\\(', right: '\\)', display: false}
+    ],
+    throwOnError: false
+  });"></script>
+<style>
+  :root {
+    --bg: #eef6f4;
+    --ink: #1c242c;
+    --muted: #5d6670;
+    --teal: #2a6f7a;
+    --teal-soft: #e7f3f4;
+    --line: #d5e0de;
+    --card: #fff;
+    --optional: #8a6d3b;
+    --omit: #8a4f4f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1200px 500px at 10% -10%, #d7ebe7 0%, transparent 55%),
+      radial-gradient(900px 400px at 100% 0%, #e3eef0 0%, transparent 50%),
+      var(--bg);
+    color: var(--ink);
+    font-family: Montserrat, sans-serif;
+    line-height: 1.5;
+  }
+  main {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 56px 22px 96px;
+  }
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--teal);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    padding: 6px 12px;
+  }
+  .back {
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+  }
+  h1 {
+    margin: 18px 0 0;
+    font-size: clamp(34px, 6vw, 48px);
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+  }
+  .lead {
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 17px;
+    max-width: 38rem;
+  }
+  .meta {
+    margin: 18px 0 0;
+    padding: 16px 18px;
+    background: var(--teal-soft);
+    border-radius: 14px;
+    color: var(--ink);
+    font-size: 15px;
+  }
+  .meta code {
+    font-size: 0.92em;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 22px 0 8px;
+  }
+  .toolbar button {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--teal);
+    font: inherit;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .toolbar button:hover { border-color: var(--teal); }
+  .toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0 28px;
+  }
+  .toc a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.4rem;
+    height: 2.4rem;
+    padding: 0 8px;
+    border-radius: 10px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .toc a.opt { color: var(--optional); }
+  .toc a.omit { color: var(--omit); opacity: 0.7; }
+  .toc a:hover { border-color: var(--teal); }
+  .q {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 22px 22px 16px;
+    margin: 14px 0;
+  }
+  .q.optional { border-color: #e2d3b0; }
+  .q.omitted { opacity: 0.78; }
+  .q header {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: baseline;
+    margin-bottom: 10px;
+  }
+  .qnum {
+    margin: 0;
+    color: var(--teal);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .sect {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .tag {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .tag.optional { background: #f4ead2; color: var(--optional); }
+  .tag.pts { background: var(--teal-soft); color: var(--teal); }
+  .tag.omit { background: #f3e2e2; color: var(--omit); }
+  .prompt {
+    font-size: 16px;
+  }
+  .prompt ol { padding-left: 1.2rem; }
+  .hint {
+    margin: 10px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .hint code {
+    background: #f3f7f6;
+    padding: 1px 6px;
+    border-radius: 6px;
+  }
+  details.ans {
+    margin-top: 14px;
+    border-top: 1px solid var(--line);
+    padding-top: 10px;
+  }
+  details.ans summary {
+    list-style: none;
+    cursor: pointer;
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 15px;
+    user-select: none;
+  }
+  details.ans summary::-webkit-details-marker { display: none; }
+  details.ans summary::before {
+    content: "▸ ";
+  }
+  details.ans[open] summary::before {
+    content: "▾ ";
+  }
+  .ans-body {
+    margin-top: 12px;
+    padding: 14px 16px;
+    background: var(--teal-soft);
+    border-radius: 12px;
+    animation: fade .18s ease;
+  }
+  .ans-body .sect-line {
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .opt { color: var(--optional); }
+  @keyframes fade {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: none; }
+  }
+  .katex-display { margin: 0.8em 0; overflow-x: auto; overflow-y: hidden; }
+  footer {
+    margin-top: 48px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 14px;
+  }
+  footer a { color: var(--teal); }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <span class="badge">MATH 117</span>
+    <a class="back" href="../">← Lecture decks</a>
+  </div>
+  <h1>Units 6–8 review</h1>
+  <p class="lead">
+    Extra-credit WAMAP review for Exam&nbsp;3. Try each question first, then open
+    <strong>Show answer</strong> to check your work.
+  </p>
+  <div class="meta">
+    Covers <strong>9.1, 9.2, 9.4, 9.5, 10.1, 10.3, 10.4</strong>. Use Desmos
+    (<code>normaldist</code>, <code>tdist</code>, <code>mean</code>, <code>stdev</code>) — not a TI menu.
+    Give the test statistic to 3 decimals and the \(p\)-value to 4 decimals. Compute \(p\) from the
+    unrounded statistic when you can. Always compare \(p\) with \(\alpha\): \(p\le\alpha\) means
+    reject \(H_0\); \(p&gt;\alpha\) means fail to reject \(H_0\). Never "accept" \(H_0\).
+  </div>
+  <div class="toolbar">
+    <button type="button" id="show-all">Show all answers</button>
+    <button type="button" id="hide-all">Hide all answers</button>
+  </div>
+  <nav class="toc" aria-label="Jump to question">
+    <a class="" href="#q1">1</a><a class="" href="#q2">2</a><a class="" href="#q3">3</a><a class="" href="#q4">4</a><a class="" href="#q5">5</a><a class="" href="#q6">6</a><a class="" href="#q7">7</a><a class="" href="#q8">8</a><a class="" href="#q9">9</a><a class="" href="#q10">10</a><a class="" href="#q11">11</a><a class="" href="#q12">12</a><a class="" href="#q13">13</a>
+  </nav>
+  
+<article class="q" id="q1">
+  <header>
+    <p class="qnum">Question 1</p>
+    <p class="sect">Section 9.1</p>
+  </header>
+  <div class="prompt">True/False: a police officer wants to find out whether the average speed of motorists on a highway with a speed limit of 55&nbsp;mph is <em>greater than</em> 55&nbsp;mph. Then the null hypothesis is 55.</div>
+  <details class="ans">
+    <summary>Show answer</summary>
+    <div class="ans-body"><p><strong>Answer.</strong> <strong>False.</strong></p>
+<p><em>Why.</em> A null hypothesis is a statement about the parameter that contains equality: \(H_0:\mu=55\) (the textbook writes \(\mu\le 55\) for this one-sided claim). The claim to test, \(\mu&gt;55\), is the alternative \(H_a\), so "the null is 55" gets the roles wrong.</p>
+      <p class="sect-line"><em>Section.</em> 9.1</p>
+    </div>
+  </details>
+</article>
+<article class="q" id="q2">
+  <header>
+    <p class="qnum">Question 2</p>
+    <p class="sect">Section 9.1</p>
+  </header>
+  <div class="prompt">True/False: a researcher wants to test the claim that <em>more than 25%</em> of all students purchased their textbook online. Then the null and alternative hypotheses are \(H_0:\mu=0.25\) and \(H_a:\mu&gt;0.25\).</div>
+  <details class="ans">
+    <summary>Show answer</summary>
+    <div class="ans-body"><p><strong>Answer.</strong> <strong>False.</strong></p>
+<p><em>Why.</em> "25% of students" is a <em>proportion</em>, so the parameter is \(p\), not \(\mu\). The correct pair is \(H_0:p=0.25\) and \(H_a:p&gt;0.25\). The direction (\(&gt;\)) and the value (0.25) are fine; the symbol is the error.</p>
+      <p class="sect-line"><em>Section.</em> 9.1</p>
+    </div>
+  </details>
+</article>
+<article class="q" id="q3">
+  <header>
+    <p class="qnum">Question 3</p>
+    <p class="sect">Section 9.2</p>
+  </header>
+  <div class="prompt">A restaurant is inspected. \(H_0\): the food is safe. \(H_a\): the food is not safe. The sample suggests the food is not safe, but the food actually is safe. What kind of error is this?</div>
+  <details class="ans">
+    <summary>Show answer</summary>
+    <div class="ans-body"><p><strong>Answer.</strong> <strong>Type I error.</strong></p>
+<p><em>Why.</em> The data led to rejecting \(H_0\) ("not safe"), but \(H_0\) is true ("the food is safe"). Rejecting a true null is a Type&nbsp;I error, and its probability is \(\alpha\).</p>
+      <p class="sect-line"><em>Section.</em> 9.2</p>
+    </div>
+  </details>
+</article>
+<article class="q" id="q4">
+  <header>
+    <p class="qnum">Question 4</p>
+    <p class="sect">Section 9.2</p>
+  </header>
+  <div class="prompt">A local government studies whether the average school bus commute is <em>longer than 30 minutes</em>. What does a <strong>Type&nbsp;II</strong> error mean here?</div>
+  <details class="ans">
+    <summary>Show answer</summary>
+    <div class="ans-body"><p><strong>Answer.</strong> The government decides the data do <em>not</em> provide convincing evidence of an average commute time higher than 30 minutes, <strong>when the true average commute time is in fact higher than 30 minutes</strong>.</p>
+<p><em>Why.</em> Type&nbsp;II = fail to reject \(H_0\) when \(H_a\) is true. Here \(H_0:\mu=30\), \(H_a:\mu&gt;30\). The other choice, "different than 30 when the true average is 30", is a Type&nbsp;I error (and uses the wrong direction).</p>
+      <p class="sect-line"><em>Section.</em> 9.2</p>
+    </div>
+  </details>
+</article>
+<article class="q" id="q5">
+  <header>
+    <p class="qnum">Question 5 <span class="tag pts">10 pts</span></p>
+    <p class="sect">Section 9.5</p>
+  </header>
+  <div class="prompt">The average time for couples to communicate after a first date is 2.4 days. Is it <em>shorter</em> for blind dates? In a sample of \(n=59\) couples, \(\bar x=2.2\) days and \(s=0.74\). Test at \(\alpha=0.05\). Give the test, the hypotheses, the test statistic (3 decimals), the \(p\)-value (4 decimals), the decision, and the conclusion.
+<p class="hint">Desmos: <code>tdist(58).cdf(-2.076)</code>. Use the unrounded \(t\) when your calculator allows.</p></div>
+  <details class="ans">
+    <summary>Show answer</summary>
+    <div class="ans-body"><ol>
+<li><strong>Test:</strong> \(t\)-test for a population mean (\(\sigma\) unknown).</li>
+<li><strong>Hypotheses:</strong> \(H_0:\mu=2.4\), \(H_a:\mu&lt;2.4\).</li>
+<li><strong>Statistic:</strong> \(t=\dfrac{\bar x-\mu_0}{s/\sqrt n}=\dfrac{2.2-2.4}{0.74/\sqrt{59}}=\mathbf{-2.076}\), \(df=58\).</li>
+<li><strong>\(p\)-value:</strong> left tail, \(P(T_{58}\le -2.076)=\mathbf{0.0212}\).</li>
+<li><strong>Compare:</strong> \(p=0.0212\le\alpha=0.05\), so <strong>reject</strong> \(H_0\).</li>
+<li><strong>Conclusion:</strong> The mean time is significantly less than 2.4. There is statistically significant evidence that the population mean time for couples on a blind date to communicate after the date is <strong>less than 2.4 days</strong>.</li>
+</ol>
+      <p class="sect-line"><em>Section.</em> 9.5</p>
+    </div>
+  </details>
+</article>
+<article class="q" id="q6">
+  <header>
+    <p class="qnum">Question 6 <span class="tag pts">10 pts</span></p>
+    <p class="sect">Section 9.5</p>
+  </header>
+  <div class="prompt">The average final exam score is 75%. A professor wants to see whether students given colored pens on the first day score <em>higher</em>. The 13 scores (assume normal): 67, 67, 84, 69, 63, 68, 88, 76, 98, 87, 70, 99, 97. Test at \(\alpha=0.10\).
+<p class="hint">Desmos: <code>mean([67,67,84,69,63,68,88,76,98,87,70,99,97])</code> and <code>stdev([…])</code>; then <code>tdist(12).cdf(-1.214)</code> for the right-tail area.</p></div>
+  <details class="ans">
+    <summary>Show answer</summary>
+    <div class="ans-body"><ol>
+<li><strong>Test:</strong> \(t\)-test for a population mean.</li>
+<li><strong>Hypotheses:</strong> \(H_0:\mu=75\), \(H_a:\mu&gt;75\).</li>
+<li><strong>Data:</strong> \(n=13\), \(\bar x=79.462\), \(s=13.252\).</li>
+<li><strong>Statistic:</strong> \(t=\dfrac{79.462-75}{13.252/\sqrt{13}}=\mathbf{1.214}\), \(df=12\).</li>
+<li><strong>\(p\)-value:</strong> right tail, \(P(T_{12}\ge 1.214)=\mathbf{0.1241}\).</li>
+<li><strong>Compare:</strong> \(p=0.1241&gt;\alpha=0.10\), so <strong>fail to reject</strong> \(H_0\).</li>
+<li><strong>Conclusion:</strong> The mean is not significantly higher than 75, so there is statistically insufficient evidence to conclude that the population mean final exam score for students given colored pens is <strong>higher than 75</strong>.</li>
+</ol>
+      <p class="sect-line"><em>Section.</em> 9.5</p>
+    </div>
+  </details>
+</article>
+<article class="q" id="q7">
+  <header>
+    <p class="qnum">Question 7 <span class="tag pts">12 pts</span></p>
+    <p class="sect">Section 9.5</p>
+  </header>
+  <div class="prompt">Women are recommended to consume 1740 calories per day. You suspect the average calorie intake is <em>different</em> for women at your college. Data for 16 women (assume normal): 1729, 1772, 1686, 1570, 1729, 1589, 1652, 1758, 1699, 1901, 1800, 1768, 2004, 1676, 1996, 1973. Test at \(\alpha=0.10\), then interpret the \(p\)-value and \(\alpha\).
+<p class="hint">Desmos: <code>mean([…])</code>, <code>stdev([…])</code>, then <code>2*tdist(15).cdf(-0.851)</code> for a two-sided \(p\)-value.</p></div>
+  <details class="ans">
+    <summary>Show answer</summary>
+    <div class="ans-body"><ol>
+<li><strong>Test:</strong> \(t\)-test for a population mean.</li>
+<li><strong>Hypotheses:</strong> \(H_0:\mu=1740\), \(H_a:\mu\ne1740\).</li>
+<li><strong>Data:</strong> \(n=16\), \(\bar x=1768.875\), \(s=135.699\).</li>
+<li><strong>Statistic:</strong> \(t=\dfrac{1768.875-1740}{135.699/\sqrt{16}}=\mathbf{0.851}\), \(df=15\).</li>
+<li><strong>\(p\)-value:</strong> two-sided, \(2P(T_{15}\ge 0.851)=\mathbf{0.4081}\).</li>
+<li><strong>Compare:</strong> \(p=0.4081&gt;\alpha=0.10\), so <strong>fail to reject</strong> \(H_0\).</li>
+<li><strong>Conclusion:</strong> The mean is not significantly different from 1740, so there is insufficient evidence to conclude that the population mean calorie intake for women at your college is <strong>different from 1740</strong>.</li>
+</ol>
+<p><strong>Interpret the \(p\)-value.</strong> If the population mean is 1740 and you survey another 16 women, there would be a <strong>40.80700846%</strong> chance that the <em>sample mean</em> would be either less than 1711 or greater than 1769. (1711 and 1769 sit \(|1768.875-1740|\approx29\) below and above 1740.) It is not the chance that \(H_0\) is true, and not a Type&nbsp;I error probability.</p>
+<p><strong>Interpret \(\alpha\).</strong> If the population mean really is 1740 and you survey another 16 women, there is a <strong>10%</strong> chance we would end up falsely concluding that the population mean calorie intake is different from 1740.</p>
+      <p class="sect-line"><em>Section.</em> 9.5</p>
+    </div>
+  </details>
+</article>
+<article class="q" id="q8">
+  <header>
+    <p class="qnum">Question 8 <span class="tag pts">12 pts</span></p>
+    <p class="sect">Section 9.5</p>
+  </header>
+  <div class="prompt">A study asks whether the proportion of voters who prefer the Democratic candidate is <em>smaller than 60%</em>. In the sample, 45 of 86 prefer the Democratic candidate. Test at \(\alpha=0.01\), then interpret the \(p\)-value and \(\alpha\).
+<p class="hint">Desmos: <code>normaldist(0,1).cdf(-1.453)</code> for the left-tail \(p\)-value.</p></div>
+  <details class="ans">
+    <summary>Show answer</summary>
+    <div class="ans-body"><ol>
+<li><strong>Test:</strong> \(z\)-test for a population proportion.</li>
+<li><strong>Hypotheses:</strong> \(H_0:p=0.6\), \(H_a:p&lt;0.6\).</li>
+<li><strong>Sample:</strong> \(\hat p=45/86=0.5233\). The standard error uses \(p_0\): \(\sqrt{0.6(0.4)/86}=0.0528\).</li>
+<li><strong>Statistic:</strong> \(z=\dfrac{\hat p-p_0}{\sqrt{p_0(1-p_0)/n}}=\dfrac{0.5233-0.6}{0.0528}=\mathbf{-1.453}\).</li>
+<li><strong>\(p\)-value:</strong> left tail, \(P(Z\le -1.453)=\mathbf{0.0731}\).</li>
+<li><strong>Compare:</strong> \(p=0.0731&gt;\alpha=0.01\), so <strong>fail to reject</strong> \(H_0\).</li>
+<li><strong>Conclusion:</strong> The proportion is not significantly smaller than 60%, so there is not sufficient evidence to conclude that the proportion of voters who prefer the Democratic candidate is <strong>smaller than 60%</strong>.</li>
+</ol>
+<p><strong>Interpret the \(p\)-value.</strong> If the population proportion is 60% and another 86 voters are surveyed, there would be a <strong>7.31%</strong> chance that <em>fewer than 52%</em> of the 86 voters surveyed prefer the Democratic candidate (\(\hat p\approx0.523\)).</p>
+<p><strong>Interpret \(\alpha\).</strong> If the population proportion is 60% and another 86 voters are surveyed, there is a <strong>1%</strong> chance that we would end up falsely concluding that the proportion who prefer the Democratic candidate is smaller than 60%.</p>
+      <p class="sect-line"><em>Section.</em> 9.5</p>
+    </div>
+  </details>
+</article>
+<article class="q" id="q9">
+  <header>
+    <p class="qnum">Question 9 <span class="tag pts">2 pts</span></p>
+    <p class="sect">Section 9.4</p>
+  </header>
+  <div class="prompt">True/False: a hypothesis test checks whether people living in the mountains live on average <em>longer</em> than people living at sea level. The \(p\)-value is \(0.64\) and \(\alpha=0.05\). Then it can be concluded that the lifespan for people living in the mountains is <em>not longer</em> on average.</div>
+  <details class="ans">
+    <summary>Show answer</summary>
+    <div class="ans-body"><p><strong>Answer.</strong> <strong>False.</strong></p>
+<p><em>Why.</em> \(p=0.64&gt;0.05\), so we <strong>fail to reject</strong> \(H_0\). That means there is not enough evidence that mountain lifespan is longer. It does <em>not</em> prove it is not longer: failing to reject never shows that \(H_0\) is true.</p>
+      <p class="sect-line"><em>Section.</em> 9.4</p>
+    </div>
+  </details>
+</article>
+<article class="q" id="q10">
+  <header>
+    <p class="qnum">Question 10 <span class="tag pts">10 pts</span></p>
+    <p class="sect">Section 10.4</p>
+  </header>
+  <div class="prompt">Do students perform worse when they take an exam alone than in a classroom? Eight students took two tests of equal difficulty, one alone and one in a room with other students (assume normal). Test at \(\alpha=0.05\).<br>Alone: 76, 71, 76, 83, 87, 77, 77, 83<br>Classroom: 76, 76, 78, 88, 97, 83, 78, 84
+<p class="hint">Desmos: Enter the differences, then <code>tdist(7).cdf(-3.147)</code>. Use <code>mean([…])</code> and <code>stdev([…])</code> on the differences.</p></div>
+  <details class="ans">
+    <summary>Show answer</summary>
+    <div class="ans-body"><ol>
+<li><strong>Test:</strong> \(t\)-test for the difference between two <em>dependent</em> (matched-pairs) population means. The same students take both tests.</li>
+<li><strong>Differences</strong> \(d=\) Alone \(-\) Classroom: 0, -5, -2, -5, -10, -6, -1, -1. \(\bar d=-3.750\), \(s_d=3.370\), \(n=8\).</li>
+<li><strong>Hypotheses:</strong> \(H_0:\mu_d=0\), \(H_a:\mu_d&lt;0\) (alone is lower, so Alone \(-\) Classroom is negative).</li>
+<li><strong>Statistic:</strong> \(t=\dfrac{\bar d-0}{s_d/\sqrt n}=\dfrac{-3.750}{3.370/\sqrt8}=\mathbf{-3.147}\), \(df=7\). (The key accepts \(\pm3.147\); it is negative with this ordering.)</li>
+<li><strong>\(p\)-value:</strong> left tail, \(P(T_7\le -3.147)=\mathbf{0.0081}\).</li>
+<li><strong>Compare:</strong> \(p=0.0081\le\alpha=0.05\), so <strong>reject</strong> \(H_0\).</li>
+<li><strong>Conclusion:</strong> The results are statistically significant, so there is sufficient evidence that the population mean test score taking the exam alone is <strong>less than</strong> the population mean score in a classroom setting.</li>
+</ol>
+      <p class="sect-line"><em>Section.</em> 10.4</p>
+    </div>
+  </details>
+</article>
+<article class="q" id="q11">
+  <header>
+    <p class="qnum">Question 11 <span class="tag pts">10 pts</span></p>
+    <p class="sect">Section 10.1</p>
+  </header>
+  <div class="prompt">Do fraternity brothers work <em>fewer</em> volunteer hours on average than sorority sisters? Eleven brothers and ten sisters were sampled (assume both normal). Test at \(\alpha=0.01\).<br>Brothers: 9, 14, 12, 14, 3, 14, 8, 7, 6, 9, 4<br>Sisters: 5, 8, 13, 15, 15, 5, 6, 15, 13, 19
+<p class="hint">Desmos: <code>mean</code> and <code>stdev</code> for each list, then <code>tdist(17.24).cdf(-1.164)</code> (Desmos accepts a non-integer \(df\)).</p></div>
+  <details class="ans">
+    <summary>Show answer</summary>
+    <div class="ans-body"><ol>
+<li><strong>Test:</strong> \(t\)-test for the difference between two <em>independent</em> population means (two separate groups).</li>
+<li><strong>Hypotheses:</strong> \(H_0:\mu_1=\mu_2\), \(H_a:\mu_1&lt;\mu_2\) (1 = brothers, 2 = sisters).</li>
+<li><strong>Data:</strong> brothers \(n_1=11\), \(\bar x_1=9.091\), \(s_1=3.986\); sisters \(n_2=10\), \(\bar x_2=11.400\), \(s_2=4.993\).</li>
+<li><strong>Statistic</strong> (unpooled/Welch): \(t=\dfrac{\bar x_1-\bar x_2}{\sqrt{s_1^2/n_1+s_2^2/n_2}}=\mathbf{-1.164}\), \(df\approx17.24\).</li>
+<li><strong>\(p\)-value:</strong> left tail, \(P(T_{17.24}\le -1.164)=\mathbf{0.1302}\).</li>
+<li><strong>Compare:</strong> \(p=0.1302&gt;\alpha=0.01\), so <strong>fail to reject</strong> \(H_0\).</li>
+<li><strong>Conclusion:</strong> The results are statistically insignificant, so there is insufficient evidence to conclude that the population mean volunteer hours for fraternity brothers is <strong>less than</strong> that for sorority sisters.</li>
+</ol>
+      <p class="sect-line"><em>Section.</em> 10.1</p>
+    </div>
+  </details>
+</article>
+<article class="q" id="q12">
+  <header>
+    <p class="qnum">Question 12 <span class="tag pts">12 pts</span></p>
+    <p class="sect">Section 10.1</p>
+  </header>
+  <div class="prompt">Do men take <em>more</em> time than women to get out of bed? The 50 men averaged 7.4 minutes (SD 1.4). The 40 women averaged 7 minutes (SD 1.8). Test at \(\alpha=0.05\), then interpret the \(p\)-value and \(\alpha\).
+<p class="hint">Desmos: <code>tdist(72.39).cdf(-1.154)</code> gives the right-tail area.</p></div>
+  <details class="ans">
+    <summary>Show answer</summary>
+    <div class="ans-body"><ol>
+<li><strong>Test:</strong> \(t\)-test for the difference between two <em>independent</em> population means (summary statistics).</li>
+<li><strong>Hypotheses:</strong> \(H_0:\mu_1=\mu_2\), \(H_a:\mu_1&gt;\mu_2\) (1 = men, 2 = women).</li>
+<li><strong>Statistic:</strong> \(t=\dfrac{7.4-7}{\sqrt{1.4^2/50+1.8^2/40}}=\dfrac{0.4}{0.3467}=\mathbf{1.154}\), \(df\approx72.39\).</li>
+<li><strong>\(p\)-value:</strong> right tail, \(P(T_{72.39}\ge 1.154)=\mathbf{0.1262}\).</li>
+<li><strong>Compare:</strong> \(p=0.1262&gt;\alpha=0.05\), so <strong>fail to reject</strong> \(H_0\).</li>
+<li><strong>Conclusion:</strong> The results are statistically insignificant, so there is insufficient evidence to conclude that the population mean time for men to get out of bed is <strong>more than</strong> the population mean time for women.</li>
+</ol>
+<p><strong>Interpret the \(p\)-value.</strong> If the population mean time for men is the same as for women and another 50 men and 40 women are observed, there would be a <strong>12.62%</strong> chance that the sample mean time for the 50 men would be at least 0.4 minutes more than the sample mean time for the 40 women.</p>
+<p><strong>Interpret \(\alpha\).</strong> If the population mean times are the same and another 50 men and 40 women are observed, there is a <strong>5%</strong> chance we would end up falsely concluding that the population mean time for men is <em>more than</em> the population mean time for women.</p>
+      <p class="sect-line"><em>Section.</em> 10.1</p>
+    </div>
+  </details>
+</article>
+<article class="q" id="q13">
+  <header>
+    <p class="qnum">Question 13 <span class="tag pts">12 pts</span></p>
+    <p class="sect">Section 10.3</p>
+  </header>
+  <div class="prompt">Are blonde female college students <em>less likely</em> to have boyfriends than brunette female college students? Of 619 blondes surveyed, 379 had boyfriends; of 797 brunettes, 514 had boyfriends. Test at \(\alpha=0.10\). If the calculator asks, use the &ldquo;Not Pooled&rdquo; option. Then interpret the \(p\)-value and \(\alpha\).
+<p class="hint">Desmos: <code>normaldist(0,1).cdf(-1.260)</code> for the left-tail \(p\)-value.</p></div>
+  <details class="ans">
+    <summary>Show answer</summary>
+    <div class="ans-body"><ol>
+<li><strong>Test:</strong> \(z\)-test for the difference between two population proportions.</li>
+<li><strong>Hypotheses:</strong> \(H_0:p_1=p_2\), \(H_a:p_1&lt;p_2\) (1 = blondes, 2 = brunettes).</li>
+<li><strong>Samples:</strong> \(\hat p_1=379/619=0.6123\), \(\hat p_2=514/797=0.6449\), difference \(-0.0326\).</li>
+<li><strong>Statistic</strong> (not pooled, as this question directs): \(z=\dfrac{\hat p_1-\hat p_2}{\sqrt{\hat p_1(1-\hat p_1)/n_1+\hat p_2(1-\hat p_2)/n_2}}=\dfrac{-0.0326}{0.0259}=\mathbf{-1.260}\).</li>
+<li><strong>\(p\)-value:</strong> left tail, \(P(Z\le -1.260)=\mathbf{0.1038}\).</li>
+<li><strong>Compare:</strong> \(p=0.1038&gt;\alpha=0.10\), so <strong>fail to reject</strong> \(H_0\).</li>
+<li><strong>Conclusion:</strong> The results are statistically insignificant, so there is insufficient evidence to conclude that the population proportion of blonde college students who have a boyfriend is <strong>less than</strong> the proportion for brunettes.</li>
+</ol>
+<p><strong>Interpret the \(p\)-value.</strong> If the percent of all blonde students with a boyfriend is the same as for all brunette students and another 619 blondes and 797 brunettes are surveyed, there would be a <strong>10.38%</strong> chance that the percent of the surveyed blondes with a boyfriend would be at least 3.3% less than the percent of the surveyed brunettes.</p>
+<p><strong>Interpret \(\alpha\).</strong> If the two population percents are the same and another 619 blondes and 797 brunettes are surveyed, there is a <strong>10%</strong> chance we would end up falsely concluding that the population proportion of blonde students with a boyfriend is less than that of brunette students.</p>
+<p class="hint">Note: Section 10.3 of the textbook pools the two samples under \(H_0\) (\(\hat p=\frac{893}{1416}=0.6306\)), which gives \(z=-1.262\), \(p=0.1034\). The decision is the same. On this question, give the \(-1.260\) / \(0.1038\) the "Not Pooled" instruction asks for.</p>
+      <p class="sect-line"><em>Section.</em> 10.3</p>
+    </div>
+  </details>
+</article>
+  <footer>
+    <p>Answers match the instructor key (Form 1). Course site: <a href="../">MATH 117 lecture decks</a>.</p>
+  </footer>
+</main>
+<script>
+  const showAll = document.getElementById('show-all');
+  const hideAll = document.getElementById('hide-all');
+  showAll.addEventListener('click', () => {
+    document.querySelectorAll('details.ans').forEach(d => d.open = true);
+  });
+  hideAll.addEventListener('click', () => {
+    document.querySelectorAll('details.ans').forEach(d => d.open = false);
+  });
+  // Friendly summary labels when open/closed
+  document.querySelectorAll('details.ans').forEach(d => {
+    const s = d.querySelector('summary');
+    const sync = () => { s.textContent = d.open ? 'Hide answer' : 'Show answer'; };
+    d.addEventListener('toggle', sync);
+    sync();
+  });
+</script>
+</body>
+</html>
