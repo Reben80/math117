@@ -26,7 +26,7 @@ INK = "#1c242c"
 # The saved Desmos class graph. Build it with M117.build("11.3") in desmos_graphs.js, save it in the
 # instructor account, and replace the placeholder. While the URL says PLACEHOLDER the deck shows a
 # marked placeholder card and no link.
-GRAPH_URL = "https://www.desmos.com/calculator/PLACEHOLDER_11_3"
+GRAPH_URL = "https://www.desmos.com/calculator/whdn40tfrp"
 b.GRAPHS["11.3"] = GRAPH_URL
 
 

@@ -28,7 +28,7 @@ Z = NormalDist()
 # Set to the saved Desmos graph (built from desmos_graph_11_1.js) once it is saved in the
 # instructor's account. While it says PLACEHOLDER, no slide links to a graph and the
 # closing slide shows a plain "link coming" card.
-CLASS_GRAPH = "PLACEHOLDER"
+CLASS_GRAPH = "https://www.desmos.com/calculator/f4dfsnalnt"
 b.GRAPHS["11.1"] = CLASS_GRAPH
 G = "11.1"
 

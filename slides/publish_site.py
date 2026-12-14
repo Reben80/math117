@@ -47,6 +47,8 @@ DECKS = [
     ("8", "9.5-one-mean", "9.5", "One population mean", "A full test for one mean, with z or t, the tails, and the conclusion in words."),
     ("8", "10.1-two-means", "10.1", "Two independent population means", "The Welch t-test for the difference between two means."),
     ("8", "10.4-matched-pairs", "10.4", "Matched or paired samples", "Differences within pairs, a one-mean t-test, and the meaning of p and alpha."),
+    ("9", "11.1-chi-square-distribution", "11.1", "Facts about the chi-square distribution", "The shape, the degrees of freedom, and why the test is always right-tailed."),
+    ("9", "11.3-test-of-independence", "11.3", "Test of independence", "Do two categorical variables go together? Expected counts, the chi-square statistic, and the conclusion in words."),
     ("S1", "s1-bootstrap", "12", "Bootstrap intervals", "Resample the data. The middle 95% of those proportions is the interval."),
 ]
 
@@ -64,6 +66,7 @@ WEEKS = [
     ("November 24 – 28", "Unit 6 · Hypothesis Testing, introduction", "OpenStax Introductory Statistics 2e, sections 9.1–9.4", "Homework, test, and discussion due November 28", "6"),
     ("December 7 – 10 (target)", "Unit 7 · Hypothesis testing for proportions", "OpenStax Introductory Statistics 2e, sections 9.5 and 10.3", "Homework, test, and discussion due dates to be confirmed", "7"),
     ("December 15 – 16 (target)", "Unit 8 · Hypothesis testing for means", "OpenStax Introductory Statistics 2e, sections 9.5, 10.1, and 10.4", "Homework, test, and discussion due dates to be confirmed", "8"),
+    ("December 16 (target)", "Unit 9 · Chi-square", "OpenStax Introductory Statistics 2e, sections 11.1 and 11.3", "Homework, test, and discussion due dates to be confirmed", "9"),
 ]
 
 # Saved class graphs. Each click opens that section's Desmos activity.
@@ -156,6 +159,12 @@ DESMOS = [
     ("8", "10.4", "10.4-matched-pairs", "Calculator",
      "The same class graph, switched to matched pairs, with the mean and standard deviation of the differences.",
      "https://www.desmos.com/calculator/tffp652tnl"),
+    ("9", "11.1", "11.1-chi-square-distribution", "Calculator",
+     "Class graph. The chi-square curve for any degrees of freedom, the right-tail area, a critical value, and the mean and standard deviation.",
+     "https://www.desmos.com/calculator/f4dfsnalnt"),
+    ("9", "11.3", "11.3-test-of-independence", "Calculator",
+     "Class graph. Enter a contingency table, get the expected counts, the chi-square statistic, the degrees of freedom, and the p-value.",
+     "https://www.desmos.com/calculator/whdn40tfrp"),
     ("S1", "12", "s1-bootstrap", "Calculator",
      "Class graph. The consultant’s 0 to 0.113, and the book’s ten tapper resamples.",
      "https://www.desmos.com/calculator/ybx1acxbuo"),
@@ -173,6 +182,7 @@ DESMOS_UNITS = {
     "6": ("Unit 6 · Hypothesis testing, introduction", "November 24–28"),
     "7": ("Unit 7 · Hypothesis testing for proportions", "December 7–10 (target)"),
     "8": ("Unit 8 · Hypothesis testing for means", "December 15–16 (target)"),
+    "9": ("Unit 9 · Chi-square", "December 16 (target)"),
 }
 
 
@@ -243,6 +253,14 @@ def landing():
             ),
             "10.4-matched-pairs": (
                 "https://www.desmos.com/calculator/tffp652tnl",
+                None,
+            ),
+            "11.1-chi-square-distribution": (
+                "https://www.desmos.com/calculator/f4dfsnalnt",
+                None,
+            ),
+            "11.3-test-of-independence": (
+                "https://www.desmos.com/calculator/whdn40tfrp",
                 None,
             ),
             "s1-bootstrap": (
@@ -530,7 +548,7 @@ def landing():
 
 def desmos_page():
     # Unit 2 is six graphs, a 3 by 2 block. Unit 3 is four, a 2 by 2 block.
-    columns = {"2": 3, "3": 2, "4": 2, "5": 3, "6": 2, "7": 2, "8": 3, "S1": 2}
+    columns = {"2": 3, "3": 2, "4": 2, "5": 3, "6": 2, "7": 2, "8": 3, "9": 2, "S1": 2}
     groups = []
     for unit, (title, dates) in DESMOS_UNITS.items():
         cells = []
